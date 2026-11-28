@@ -1,0 +1,182 @@
+name: codepulse
+x-logging: &service_logging
+  driver: local
+  options:
+    max-size: "10m"
+    max-file: "3"
+services:
+  db:
+    image: postgres:17.10-bookworm@sha256:9b18b78397054fce88a9552e9d5a3ad5bb7fd258c5b3cc1c5028e46373d6ea8f
+    command: ["postgres", "-c", "config_file=/etc/postgresql/codepulse.conf"]
+    logging: *service_logging
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-codepulse}
+      POSTGRES_USER: ${POSTGRES_USER:-codepulse}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-codepulse_dev}
+      POSTGRES_INITDB_ARGS: --encoding=UTF8 --auth-host=scram-sha-256
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-55432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./infrastructure/postgres.conf:/etc/postgresql/codepulse.conf:ro
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          'pg_isready -h 127.0.0.1 -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"',
+        ]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+      start_period: 5s
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v3.18.0@sha256:257204c77980b0f3450a26eb6089e487603fcdd4509529eadaf88f90669f5c13
+    logging: *service_logging
+    command:
+      [
+        "mlflow",
+        "server",
+        "--host",
+        "0.0.0.0",
+        "--backend-store-uri",
+        "sqlite:////mlflow-data/tracking.db",
+        "--artifacts-destination",
+        "/mlflow-data/artifacts",
+        "--allowed-hosts",
+        "mlflow:5000,localhost:${MLFLOW_PORT:-5000},127.0.0.1:${MLFLOW_PORT:-5000}",
+        "--workers",
+        "1",
+      ]
+    environment:
+      MLFLOW_CREATE_MODEL_VERSION_SOURCE_VALIDATION_REGEX: "^mlflow-artifacts:/.*"
+    ports:
+      - "127.0.0.1:${MLFLOW_PORT:-5000}:5000"
+    volumes:
+      - mlflow_data:/mlflow-data
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "from urllib.request import urlopen; urlopen('http://127.0.0.1:5000/health', timeout=3)",
+        ]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+      start_period: 10s
+  migrate:
+    image: ${CODEPULSE_API_IMAGE:-codepulse-api:local}
+    pull_policy: never
+    command: ["python", "-m", "backend.database.bootstrap"]
+    logging: *service_logging
+    environment: &database_environment
+      POSTGRES_HOST: db
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: ${POSTGRES_DB:-codepulse}
+      POSTGRES_USER: ${POSTGRES_USER:-codepulse}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-codepulse_dev}
+    depends_on:
+      db:
+        condition: service_healthy
+  api:
+    image: ${CODEPULSE_API_IMAGE:-codepulse-api:local}
+    build:
+      context: .
+      dockerfile: infrastructure/api.Dockerfile
+    logging: *service_logging
+    environment: &application_environment
+      <<: *database_environment
+      API_HOST: 0.0.0.0
+      API_PORT: 8000
+      AUTH_PUBLIC_ORIGIN: ${AUTH_PUBLIC_ORIGIN:-http://localhost:${WEB_PORT:-5173}}
+      CODEPULSE_ENV: ${CODEPULSE_ENV:-development}
+      AUTH_TRUSTED_PROXIES: ${AUTH_TRUSTED_PROXIES:-}
+      GITHUB_OAUTH_CLIENT_ID: ${GITHUB_OAUTH_CLIENT_ID:-}
+      GITHUB_OAUTH_CLIENT_SECRET: ${GITHUB_OAUTH_CLIENT_SECRET:-}
+      GITHUB_APP_ID: ${GITHUB_APP_ID:-}
+      GITHUB_APP_INSTALLATIONS: ${GITHUB_APP_INSTALLATIONS:-}
+      GITHUB_APP_PRIVATE_KEY_FILE: ${GITHUB_APP_PRIVATE_KEY_FILE:-}
+      GITHUB_WEBHOOK_SECRET: ${GITHUB_WEBHOOK_SECRET:-}
+      CODEPULSE_PUBLIC_URL: ${CODEPULSE_PUBLIC_URL:-}
+      CODEPULSE_GITHUB_COMMENT_REPOSITORIES: ${CODEPULSE_GITHUB_COMMENT_REPOSITORIES:-}
+      CODEPULSE_GITHUB_TEST_BUDGET_MS: ${CODEPULSE_GITHUB_TEST_BUDGET_MS:-60000}
+      CODEPULSE_ANALYSIS_REPOSITORIES: ${CODEPULSE_ANALYSIS_REPOSITORIES:-}
+      CODEPULSE_MODEL_DIRECTORY: ${CODEPULSE_MODEL_DIRECTORY:-}
+      CODEPULSE_MODEL_METADATA_SHA256: ${CODEPULSE_MODEL_METADATA_SHA256:-}
+      CODEPULSE_JOB_ARTIFACTS: /home/appuser/jobs
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    volumes:
+      - job_artifacts:/home/appuser/jobs:ro
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/api/health/ready', timeout=3)",
+        ]
+      interval: 5s
+      timeout: 4s
+      retries: 10
+      start_period: 5s
+  worker:
+    image: ${CODEPULSE_API_IMAGE:-codepulse-api:local}
+    pull_policy: never
+    command: ["python", "-m", "backend.jobs.worker"]
+    logging: *service_logging
+    init: true
+    stop_grace_period: 5m
+    environment:
+      <<: *application_environment
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      MLFLOW_HTTP_REQUEST_TIMEOUT: "15"
+      MLFLOW_HTTP_REQUEST_MAX_RETRIES: "2"
+      CODEPULSE_WORKER_HEARTBEAT: /tmp/codepulse-worker.heartbeat
+      CODEPULSE_WORKER_STALE_SECONDS: ${CODEPULSE_WORKER_STALE_SECONDS:-900}
+    volumes:
+      - job_artifacts:/home/appuser/jobs
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      mlflow:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-m", "backend.jobs.health"]
+      interval: 15s
+      timeout: 3s
+      retries: 4
+      start_period: 10s
+  web:
+    image: ${CODEPULSE_WEB_IMAGE:-codepulse-web:local}
+    build:
+      context: .
+      dockerfile: infrastructure/web.Dockerfile
+    ports:
+      - "127.0.0.1:${WEB_PORT:-5173}:8080"
+    depends_on:
+      api:
+        condition: service_healthy
+    logging: *service_logging
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "wget",
+          "-q",
+          "-O",
+          "/dev/null",
+          "http://127.0.0.1:8080/api/v1/health/ready",
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+volumes:
+  postgres_data:
+  job_artifacts:
+  mlflow_data:

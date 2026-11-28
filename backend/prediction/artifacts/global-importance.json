@@ -1,0 +1,77 @@
+{
+  "cohort": "cross_repository_training",
+  "features": [
+    {
+      "feature": "prior_builds_30d",
+      "mean_absolute_contribution": 0.8943651134043302
+    },
+    {
+      "feature": "prior_build_failure_rate_30d",
+      "mean_absolute_contribution": 0.7003089170010997
+    },
+    {
+      "feature": "added_lines",
+      "mean_absolute_contribution": 0.0
+    },
+    {
+      "feature": "changed_files",
+      "mean_absolute_contribution": 0.0
+    },
+    {
+      "feature": "critical_files_changed",
+      "mean_absolute_contribution": 0.0
+    },
+    {
+      "feature": "dependency_additions",
+      "mean_absolute_contribution": 0.0
+    },
+    {
+      "feature": "dependency_removals",
+      "mean_absolute_contribution": 0.0
+    },
+    {
+      "feature": "hours_since_previous_commit",
+      "mean_absolute_contribution": 0.0
+    },
+    {
+      "feature": "prior_line_coverage",
+      "mean_absolute_contribution": 0.0
+    },
+    {
+      "feature": "prior_test_executions_30d",
+      "mean_absolute_contribution": 0.0
+    },
+    {
+      "feature": "prior_test_failure_rate_30d",
+      "mean_absolute_contribution": 0.0
+    },
+    {
+      "feature": "prior_verified_defect_rate_90d",
+      "mean_absolute_contribution": 0.0
+    },
+    {
+      "feature": "prior_verified_defects_90d",
+      "mean_absolute_contribution": 0.0
+    },
+    {
+      "feature": "prior_verified_labels_90d",
+      "mean_absolute_contribution": 0.0
+    },
+    {
+      "feature": "python_complexity_delta",
+      "mean_absolute_contribution": 0.0
+    },
+    {
+      "feature": "removed_lines",
+      "mean_absolute_contribution": 0.0
+    },
+    {
+      "feature": "repo_age_days",
+      "mean_absolute_contribution": 0.0
+    }
+  ],
+  "method": "tree_shap",
+  "model_version": "ci-ce0be6ea86fa874b",
+  "sample_count": 710,
+  "scale": "raw_log_odds"
+}

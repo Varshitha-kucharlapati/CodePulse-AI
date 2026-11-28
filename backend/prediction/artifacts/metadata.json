@@ -1,0 +1,77 @@
+{
+  "calibration": {
+    "intercept": -3.5377568703298428,
+    "kind": "sigmoid",
+    "slope": 1.9046936345179106
+  },
+  "family": "xgboost",
+  "format": 1,
+  "global_importance_sha256": "d3500103f81f41a38cfa2b5ee39ff4009f1cb5db5423a65cdd673954a2b653bc",
+  "min_history": 1,
+  "model_version": "ci-ce0be6ea86fa874b",
+  "parameters": {
+    "learning_rate": 0.05,
+    "max_depth": 2,
+    "n_estimators": 120
+  },
+  "prevalence": 0.07887323943661972,
+  "schema_version": "codepulse-features/1.0",
+  "selected_from": "cross_repository_validation",
+  "sha256": {
+    "feature-schema.json": "1ca1abd8e761efea0aab04d9e71b1c42537d66296ae10ab025d5f2b6d0082536",
+    "model.json": "6c729656b814bfe0d861e21197b16bff84cfeaa4173d6bacd861d5c33ba39b34",
+    "preprocessing.json": "040529b6e1a56d568bec4fe844bfc0b3052d3519b53be73d3dd193bef064e604",
+    "training-config.json": "81df0f4917b7d3a6a13290ed41e55f359817ae2c20148672f0432da9926e7e2e"
+  },
+  "task": "ci_build_failure",
+  "threshold": 0.13668432578422138,
+  "training": {
+    "negatives": 654,
+    "positives": 56,
+    "rows": 710
+  },
+  "validation": {
+    "brier": 0.21295358478019266,
+    "calibration": [
+      {
+        "bin": 0,
+        "count": 17,
+        "mean_probability": 0.0463822856909469,
+        "observed_rate": 0.17647058823529413
+      },
+      {
+        "bin": 1,
+        "count": 18,
+        "mean_probability": 0.13593427242514722,
+        "observed_rate": 0.3333333333333333
+      }
+    ],
+    "confusion_matrix": [
+      [
+        16,
+        10
+      ],
+      [
+        3,
+        6
+      ]
+    ],
+    "ece": 0.16470526398860721,
+    "f1": 0.48,
+    "positives": 9,
+    "pr_auc_ap": 0.33825396825396825,
+    "precision": 0.375,
+    "recall": 0.6666666666666666,
+    "roc_auc": 0.6196581196581197,
+    "rows": 35,
+    "threshold": 0.13668432578422138
+  },
+  "versions": {
+    "joblib": "1.6.0",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.7.2",
+    "scipy": "1.18.1",
+    "threadpoolctl": "3.8.0",
+    "xgboost-cpu": "3.1.1"
+  }
+}

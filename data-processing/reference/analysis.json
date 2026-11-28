@@ -1,0 +1,395 @@
+{
+  "benchmark_catalog_pairs": 332,
+  "benchmark_usable_pairs": 65,
+  "exclusions_and_deduplication": {
+    "actions:excluded_status:cancelled": 10,
+    "actions:missing_timestamp": 4089,
+    "bugsinpy:invalid_bug_pair": 1,
+    "bugsinpy:invalid_sha": 168,
+    "ci:duplicate_build_or_job": 30549,
+    "defect:missing_commit_evidence": 261,
+    "defect:nonchronological_pair": 6,
+    "travis:excluded_status:canceled": 19,
+    "travis:excluded_status:errored": 1935,
+    "travis:outside_reference_sample": 3842,
+    "travis:virtual_or_mismatched_built_commit": 12054
+  },
+  "tasks": {
+    "ci": {
+      "cohorts": {
+        "controlled_pytest": {
+          "labels": {
+            "0": 2
+          },
+          "max_prediction_at": "2026-11-27T14:00:13.484732Z",
+          "min_prediction_at": "2026-11-27T13:59:52.357127Z",
+          "repositories": [
+            "codepulse/controlled"
+          ],
+          "rows": 2,
+          "rows_by_quarter": {
+            "2026-Q4": 2
+          }
+        },
+        "github_actions": {
+          "labels": {
+            "0": 2054,
+            "1": 221
+          },
+          "max_prediction_at": "2026-04-18T04:20:17Z",
+          "min_prediction_at": "2025-09-01T00:10:21Z",
+          "repositories": [
+            "actions/cache",
+            "actions/setup-node",
+            "actions/setup-python",
+            "pallets/flask"
+          ],
+          "rows": 2275,
+          "rows_by_quarter": {
+            "2025-Q3": 308,
+            "2025-Q4": 823,
+            "2026-Q1": 984,
+            "2026-Q2": 160
+          }
+        },
+        "travistorrent": {
+          "labels": {
+            "0": 579,
+            "1": 221
+          },
+          "max_prediction_at": "2013-05-23T15:59:33Z",
+          "min_prediction_at": "2011-04-16T11:24:39Z",
+          "repositories": [
+            "bbatsov/rubocop",
+            "rspec/rspec-core"
+          ],
+          "rows": 800,
+          "rows_by_quarter": {
+            "2011-Q2": 112,
+            "2011-Q3": 46,
+            "2011-Q4": 184,
+            "2012-Q1": 58,
+            "2012-Q4": 9,
+            "2013-Q1": 29,
+            "2013-Q2": 362
+          }
+        }
+      },
+      "labels": {
+        "0": 2635,
+        "1": 442
+      },
+      "missing_features": {
+        "prior_completed_30d": 0,
+        "prior_failure_rate_30d": 973
+      },
+      "positive_fraction": 0.143646408839779,
+      "rows": 3077,
+      "splits": {
+        "chronological": {
+          "excluded": {
+            "exclusions": {
+              "group_crosses_time_boundary": 453
+            },
+            "labels": {
+              "0": 423,
+              "1": 30
+            },
+            "repositories": 4,
+            "rows": 453
+          },
+          "test": {
+            "exclusions": {},
+            "labels": {
+              "0": 341,
+              "1": 54
+            },
+            "repositories": 5,
+            "rows": 395
+          },
+          "train": {
+            "exclusions": {},
+            "labels": {
+              "0": 1543,
+              "1": 304
+            },
+            "repositories": 6,
+            "rows": 1847
+          },
+          "validation": {
+            "exclusions": {},
+            "labels": {
+              "0": 328,
+              "1": 54
+            },
+            "repositories": 4,
+            "rows": 382
+          }
+        },
+        "cross_repository": {
+          "excluded": {
+            "exclusions": {
+              "group_crosses_time_boundary": 453,
+              "outside_repository_time_window": 879
+            },
+            "labels": {
+              "0": 1204,
+              "1": 128
+            },
+            "repositories": 5,
+            "rows": 1332
+          },
+          "test": {
+            "exclusions": {},
+            "labels": {
+              "0": 70,
+              "1": 10
+            },
+            "repositories": 1,
+            "rows": 80
+          },
+          "train": {
+            "exclusions": {},
+            "labels": {
+              "0": 1277,
+              "1": 277
+            },
+            "repositories": 4,
+            "rows": 1554
+          },
+          "validation": {
+            "exclusions": {},
+            "labels": {
+              "0": 84,
+              "1": 27
+            },
+            "repositories": 1,
+            "rows": 111
+          }
+        }
+      }
+    },
+    "defect": {
+      "cohorts": {
+        "bugsinpy": {
+          "labels": {
+            "0": 65,
+            "1": 65
+          },
+          "max_prediction_at": "2020-05-29T22:11:50Z",
+          "min_prediction_at": "2015-06-26T14:30:14Z",
+          "repositories": [
+            "cookiecutter/cookiecutter",
+            "cool-rr/pysnooper",
+            "nvbn/thefuck",
+            "psf/black",
+            "tqdm/tqdm"
+          ],
+          "rows": 130,
+          "rows_by_quarter": {
+            "2015-Q2": 1,
+            "2015-Q3": 19,
+            "2015-Q4": 8,
+            "2016-Q1": 6,
+            "2016-Q2": 2,
+            "2016-Q3": 4,
+            "2016-Q4": 6,
+            "2017-Q4": 4,
+            "2018-Q1": 10,
+            "2018-Q2": 18,
+            "2018-Q3": 8,
+            "2019-Q1": 10,
+            "2019-Q2": 17,
+            "2019-Q3": 5,
+            "2020-Q1": 2,
+            "2020-Q2": 10
+          }
+        }
+      },
+      "labels": {
+        "0": 65,
+        "1": 65
+      },
+      "missing_features": {
+        "first_parent_age_hours": 3
+      },
+      "positive_fraction": 0.5,
+      "rows": 130,
+      "splits": {
+        "chronological": {
+          "excluded": {
+            "exclusions": {
+              "group_crosses_time_boundary": 2
+            },
+            "labels": {
+              "0": 1,
+              "1": 1
+            },
+            "repositories": 1,
+            "rows": 2
+          },
+          "test": {
+            "exclusions": {},
+            "labels": {
+              "0": 7,
+              "1": 7
+            },
+            "repositories": 3,
+            "rows": 14
+          },
+          "train": {
+            "exclusions": {},
+            "labels": {
+              "0": 43,
+              "1": 43
+            },
+            "repositories": 3,
+            "rows": 86
+          },
+          "validation": {
+            "exclusions": {},
+            "labels": {
+              "0": 14,
+              "1": 14
+            },
+            "repositories": 4,
+            "rows": 28
+          }
+        },
+        "cross_repository": {
+          "excluded": {
+            "exclusions": {
+              "group_crosses_time_boundary": 2,
+              "outside_repository_time_window": 52
+            },
+            "labels": {
+              "0": 27,
+              "1": 27
+            },
+            "repositories": 4,
+            "rows": 54
+          },
+          "test": {
+            "exclusions": {},
+            "labels": {
+              "0": 4,
+              "1": 4
+            },
+            "repositories": 1,
+            "rows": 8
+          },
+          "train": {
+            "exclusions": {},
+            "labels": {
+              "0": 31,
+              "1": 31
+            },
+            "repositories": 2,
+            "rows": 62
+          },
+          "validation": {
+            "exclusions": {},
+            "labels": {
+              "0": 3,
+              "1": 3
+            },
+            "repositories": 1,
+            "rows": 6
+          }
+        }
+      }
+    },
+    "test": {
+      "cohorts": {
+        "controlled_pytest": {
+          "labels": {
+            "passed": 10
+          },
+          "max_prediction_at": "2026-11-27T14:00:13.484732Z",
+          "min_prediction_at": "2026-11-27T13:59:52.357127Z",
+          "repositories": [
+            "codepulse/controlled"
+          ],
+          "rows": 10,
+          "rows_by_quarter": {
+            "2026-Q4": 10
+          }
+        }
+      },
+      "durations_ms": {
+        "max": 7476,
+        "median": 340.5,
+        "min": 92,
+        "missing": 0
+      },
+      "labels": {
+        "passed": 10
+      },
+      "missing_features": {
+        "prior_mean_duration_ms": 5,
+        "prior_test_executions": 0,
+        "prior_test_failure_rate": 5
+      },
+      "positive_fraction": 0.0,
+      "rows": 10,
+      "splits": {
+        "chronological": {
+          "excluded": {
+            "exclusions": {},
+            "labels": {},
+            "repositories": 0,
+            "rows": 0
+          },
+          "test": {
+            "exclusions": {},
+            "labels": {},
+            "repositories": 0,
+            "rows": 0
+          },
+          "train": {
+            "exclusions": {},
+            "labels": {
+              "passed": 10
+            },
+            "repositories": 1,
+            "rows": 10
+          },
+          "validation": {
+            "exclusions": {},
+            "labels": {},
+            "repositories": 0,
+            "rows": 0
+          }
+        },
+        "cross_repository": {
+          "excluded": {
+            "exclusions": {},
+            "labels": {},
+            "repositories": 0,
+            "rows": 0
+          },
+          "test": {
+            "exclusions": {},
+            "labels": {},
+            "repositories": 0,
+            "rows": 0
+          },
+          "train": {
+            "exclusions": {},
+            "labels": {
+              "passed": 10
+            },
+            "repositories": 1,
+            "rows": 10
+          },
+          "validation": {
+            "exclusions": {},
+            "labels": {},
+            "repositories": 0,
+            "rows": 0
+          }
+        }
+      }
+    }
+  }
+}

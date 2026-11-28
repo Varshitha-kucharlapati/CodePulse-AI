@@ -1,0 +1,23 @@
+{
+	log default {
+		format filter {
+			wrap json
+			fields {
+				request delete
+			}
+		}
+	}
+}
+
+{$CODEPULSE_DOMAIN} {
+	tls {$CODEPULSE_ACME_EMAIL}
+	header {
+		-Server
+		Strict-Transport-Security "max-age=31536000"
+	}
+	reverse_proxy web:8080
+}
+
+http://:9080 {
+	respond /healthz 200
+}

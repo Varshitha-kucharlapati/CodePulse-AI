@@ -1,0 +1,17 @@
+{
+  "seed": 73,
+  "rows_per_stage": {
+    "train": 150,
+    "tune": 40,
+    "calibrate": 45,
+    "select": 50,
+    "test": 90
+  },
+  "head_widths": [16, 32],
+  "benefit": {
+    "ap_gain": 0.03,
+    "brier_margin": 0.005,
+    "p95_ratio": 5,
+    "rss_overhead_mib": 512
+  }
+}

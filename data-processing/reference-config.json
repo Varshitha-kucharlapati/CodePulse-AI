@@ -1,0 +1,36 @@
+{
+  "bugsinpy_sha256": "88bc8fbaa2f347e318c5c585f89ec844ca27f7dd6761c3e66d63f4261a08fad1",
+  "travis_archive_available": "2022-03-06T18:16:44Z",
+  "travis_start": "2011-01-01T00:00:00Z",
+  "travis_stop": "2017-01-25T00:00:00Z",
+  "travis_limit_per_repository": 400,
+  "travis_repositories": ["bbatsov/rubocop", "rspec/rspec-core"],
+  "actions_start": "2025-09-01T00:00:00Z",
+  "actions_stop": "2026-04-19T00:00:00Z",
+  "actions_repositories": [
+    "actions/cache",
+    "actions/setup-node",
+    "actions/setup-python",
+    "pallets/flask"
+  ],
+  "splits": {
+    "ci": {
+      "train_end": "2026-01-01T00:00:00Z",
+      "validation_end": "2026-03-01T00:00:00Z",
+      "validation_repositories": ["actions/setup-node"],
+      "test_repositories": ["pallets/flask"]
+    },
+    "defect": {
+      "train_end": "2018-11-01T00:00:00Z",
+      "validation_end": "2019-08-01T00:00:00Z",
+      "validation_repositories": ["cool-rr/pysnooper"],
+      "test_repositories": ["psf/black"]
+    },
+    "test": {
+      "train_end": "2027-01-01T00:00:00Z",
+      "validation_end": "2027-02-01T00:00:00Z",
+      "validation_repositories": [],
+      "test_repositories": []
+    }
+  }
+}

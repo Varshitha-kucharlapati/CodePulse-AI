@@ -1,0 +1,1632 @@
+{
+  "deployment": {
+    "calibration": {
+      "intercept": -3.5377568703298428,
+      "kind": "sigmoid",
+      "slope": 1.9046936345179106
+    },
+    "family": "xgboost",
+    "format": 1,
+    "global_importance_sha256": "d3500103f81f41a38cfa2b5ee39ff4009f1cb5db5423a65cdd673954a2b653bc",
+    "min_history": 1,
+    "model_version": "ci-ce0be6ea86fa874b",
+    "parameters": {
+      "learning_rate": 0.05,
+      "max_depth": 2,
+      "n_estimators": 120
+    },
+    "prevalence": 0.07887323943661972,
+    "schema_version": "codepulse-features/1.0",
+    "selected_from": "cross_repository_validation",
+    "sha256": {
+      "feature-schema.json": "1ca1abd8e761efea0aab04d9e71b1c42537d66296ae10ab025d5f2b6d0082536",
+      "model.json": "6c729656b814bfe0d861e21197b16bff84cfeaa4173d6bacd861d5c33ba39b34",
+      "preprocessing.json": "040529b6e1a56d568bec4fe844bfc0b3052d3519b53be73d3dd193bef064e604",
+      "training-config.json": "81df0f4917b7d3a6a13290ed41e55f359817ae2c20148672f0432da9926e7e2e"
+    },
+    "task": "ci_build_failure",
+    "threshold": 0.13668432578422138,
+    "training": {
+      "negatives": 654,
+      "positives": 56,
+      "rows": 710
+    },
+    "validation": {
+      "brier": 0.21295358478019266,
+      "calibration": [
+        {
+          "bin": 0,
+          "count": 17,
+          "mean_probability": 0.0463822856909469,
+          "observed_rate": 0.17647058823529413
+        },
+        {
+          "bin": 1,
+          "count": 18,
+          "mean_probability": 0.13593427242514722,
+          "observed_rate": 0.3333333333333333
+        }
+      ],
+      "confusion_matrix": [
+        [
+          16,
+          10
+        ],
+        [
+          3,
+          6
+        ]
+      ],
+      "ece": 0.16470526398860721,
+      "f1": 0.48,
+      "positives": 9,
+      "pr_auc_ap": 0.33825396825396825,
+      "precision": 0.375,
+      "recall": 0.6666666666666666,
+      "roc_auc": 0.6196581196581197,
+      "rows": 35,
+      "threshold": 0.13668432578422138
+    },
+    "versions": {
+      "joblib": "1.6.0",
+      "numpy": "2.5.5",
+      "scikit-learn": "1.7.2",
+      "scipy": "1.18.1",
+      "threadpoolctl": "3.8.0",
+      "xgboost-cpu": "3.1.1"
+    }
+  },
+  "plans": {
+    "chronological": {
+      "coverage": {
+        "test": {
+          "abstained": 39,
+          "eligible": 354,
+          "total": 393
+        },
+        "train": {
+          "abstained": 59,
+          "eligible": 988,
+          "total": 1047
+        },
+        "validation": {
+          "abstained": 0,
+          "eligible": 382,
+          "total": 382
+        }
+      },
+      "models": {
+        "decision_tree": {
+          "calibration": {
+            "intercept": -3.9212383155149237,
+            "kind": "sigmoid",
+            "slope": 2.4890905816877145
+          },
+          "deployment_cost": 4,
+          "family": "decision_tree",
+          "grid_scores": [
+            {
+              "parameters": {
+                "max_depth": 2,
+                "min_samples_leaf": 12
+              },
+              "tuning_ap": 0.13443104514533086
+            },
+            {
+              "parameters": {
+                "max_depth": 2,
+                "min_samples_leaf": 32
+              },
+              "tuning_ap": 0.13443104514533086
+            },
+            {
+              "parameters": {
+                "max_depth": 4,
+                "min_samples_leaf": 12
+              },
+              "tuning_ap": 0.22738095238095235
+            },
+            {
+              "parameters": {
+                "max_depth": 4,
+                "min_samples_leaf": 32
+              },
+              "tuning_ap": 0.20763305322128853
+            },
+            {
+              "parameters": {
+                "max_depth": 6,
+                "min_samples_leaf": 12
+              },
+              "tuning_ap": 0.2004491451753115
+            },
+            {
+              "parameters": {
+                "max_depth": 6,
+                "min_samples_leaf": 32
+              },
+              "tuning_ap": 0.19683655389373958
+            }
+          ],
+          "parameters": {
+            "max_depth": 4,
+            "min_samples_leaf": 12
+          },
+          "test": {
+            "brier": 0.13457021299440747,
+            "calibration": [
+              {
+                "bin": 0,
+                "count": 344,
+                "mean_probability": 0.04890376383457294,
+                "observed_rate": 0.14534883720930233
+              },
+              {
+                "bin": 1,
+                "count": 10,
+                "mean_probability": 0.12945310972935037,
+                "observed_rate": 0.1
+              }
+            ],
+            "confusion_matrix": [
+              [
+                0,
+                303
+              ],
+              [
+                0,
+                51
+              ]
+            ],
+            "ece": 0.094552645023165,
+            "f1": 0.2518518518518518,
+            "positives": 51,
+            "pr_auc_ap": 0.13987440967611559,
+            "precision": 0.1440677966101695,
+            "recall": 1.0,
+            "roc_auc": 0.46282275286352165,
+            "rows": 354,
+            "threshold": 0.019431475789744752
+          },
+          "test_latency": {
+            "p50_ms": 0.099,
+            "p95_ms": 0.12892499999999998,
+            "sample_size": 60
+          },
+          "threshold": 0.019431475789744752,
+          "validation": {
+            "brier": 0.2111595378167448,
+            "calibration": [
+              {
+                "bin": 0,
+                "count": 91,
+                "mean_probability": 0.03861553286396804,
+                "observed_rate": 0.23076923076923078
+              },
+              {
+                "bin": 1,
+                "count": 5,
+                "mean_probability": 0.17263182611889927,
+                "observed_rate": 0.2
+              }
+            ],
+            "confusion_matrix": [
+              [
+                0,
+                74
+              ],
+              [
+                0,
+                22
+              ]
+            ],
+            "ece": 0.1835711185290043,
+            "f1": 0.3728813559322034,
+            "positives": 22,
+            "pr_auc_ap": 0.23977272727272725,
+            "precision": 0.22916666666666666,
+            "recall": 1.0,
+            "roc_auc": 0.4957002457002457,
+            "rows": 96,
+            "threshold": 0.019431475789744752
+          },
+          "validation_latency": {
+            "p50_ms": 0.08424999999999999,
+            "p95_ms": 0.124665,
+            "sample_size": 60
+          }
+        },
+        "historical": {
+          "calibration": {
+            "kind": "identity"
+          },
+          "deployment_cost": 1,
+          "family": "historical",
+          "grid_scores": [],
+          "parameters": {},
+          "test": {
+            "brier": 0.1298951585987557,
+            "calibration": [
+              {
+                "bin": 0,
+                "count": 192,
+                "mean_probability": 0.06977168292845545,
+                "observed_rate": 0.171875
+              },
+              {
+                "bin": 1,
+                "count": 162,
+                "mean_probability": 0.1702700031251255,
+                "observed_rate": 0.1111111111111111
+              }
+            ],
+            "confusion_matrix": [
+              [
+                0,
+                303
+              ],
+              [
+                0,
+                51
+              ]
+            ],
+            "ece": 0.08245078357064092,
+            "f1": 0.2518518518518518,
+            "positives": 51,
+            "pr_auc_ap": 0.20401739134240443,
+            "precision": 0.1440677966101695,
+            "recall": 1.0,
+            "roc_auc": 0.4295282469423413,
+            "rows": 354,
+            "threshold": 0.0
+          },
+          "test_latency": {
+            "p50_ms": 0.0296,
+            "p95_ms": 0.03832999999999994,
+            "sample_size": 60
+          },
+          "threshold": 0.0,
+          "validation": {
+            "brier": 0.1986545145401024,
+            "calibration": [
+              {
+                "bin": 0,
+                "count": 41,
+                "mean_probability": 0.06737312664969598,
+                "observed_rate": 0.2682926829268293
+              },
+              {
+                "bin": 1,
+                "count": 33,
+                "mean_probability": 0.21920257400062368,
+                "observed_rate": 0.2727272727272727
+              },
+              {
+                "bin": 2,
+                "count": 17,
+                "mean_probability": 0.26229355043208435,
+                "observed_rate": 0.058823529411764705
+              },
+              {
+                "bin": 3,
+                "count": 5,
+                "mean_probability": 0.3987577639751553,
+                "observed_rate": 0.2
+              }
+            ],
+            "confusion_matrix": [
+              [
+                0,
+                74
+              ],
+              [
+                0,
+                22
+              ]
+            ],
+            "ece": 0.15059162544336557,
+            "f1": 0.3728813559322034,
+            "positives": 22,
+            "pr_auc_ap": 0.19979588087547634,
+            "precision": 0.22916666666666666,
+            "recall": 1.0,
+            "roc_auc": 0.4011056511056511,
+            "rows": 96,
+            "threshold": 0.0
+          },
+          "validation_latency": {
+            "p50_ms": 0.0296,
+            "p95_ms": 0.031689999999999996,
+            "sample_size": 60
+          }
+        },
+        "logistic": {
+          "calibration": {
+            "intercept": -3.4122472178487406,
+            "kind": "sigmoid",
+            "slope": 0.0
+          },
+          "deployment_cost": 1,
+          "family": "logistic",
+          "grid_scores": [
+            {
+              "parameters": {
+                "C": 0.01
+              },
+              "tuning_ap": 0.15116029346596288
+            },
+            {
+              "parameters": {
+                "C": 0.1
+              },
+              "tuning_ap": 0.1516241153583562
+            },
+            {
+              "parameters": {
+                "C": 1.0
+              },
+              "tuning_ap": 0.1516241153583562
+            },
+            {
+              "parameters": {
+                "C": 10.0
+              },
+              "tuning_ap": 0.1516241153583562
+            }
+          ],
+          "parameters": {
+            "C": 0.1
+          },
+          "test": {
+            "brier": 0.13589054023985084,
+            "calibration": [
+              {
+                "bin": 0,
+                "count": 354,
+                "mean_probability": 0.03191489361702127,
+                "observed_rate": 0.1440677966101695
+              }
+            ],
+            "confusion_matrix": [
+              [
+                0,
+                303
+              ],
+              [
+                0,
+                51
+              ]
+            ],
+            "ece": 0.11215290299314823,
+            "f1": 0.2518518518518518,
+            "positives": 51,
+            "pr_auc_ap": 0.1440677966101695,
+            "precision": 0.1440677966101695,
+            "recall": 1.0,
+            "roc_auc": 0.5,
+            "rows": 354,
+            "threshold": 0.03191489361702127
+          },
+          "test_latency": {
+            "p50_ms": 0.0923,
+            "p95_ms": 0.18940999999999994,
+            "sample_size": 60
+          },
+          "threshold": 0.03191489361702127,
+          "validation": {
+            "brier": 0.21555756752678437,
+            "calibration": [
+              {
+                "bin": 0,
+                "count": 96,
+                "mean_probability": 0.03191489361702127,
+                "observed_rate": 0.22916666666666666
+              }
+            ],
+            "confusion_matrix": [
+              [
+                0,
+                74
+              ],
+              [
+                0,
+                22
+              ]
+            ],
+            "ece": 0.1972517730496454,
+            "f1": 0.3728813559322034,
+            "positives": 22,
+            "pr_auc_ap": 0.22916666666666666,
+            "precision": 0.22916666666666666,
+            "recall": 1.0,
+            "roc_auc": 0.5,
+            "rows": 96,
+            "threshold": 0.03191489361702127
+          },
+          "validation_latency": {
+            "p50_ms": 0.08754999999999999,
+            "p95_ms": 0.11788499999999993,
+            "sample_size": 60
+          }
+        },
+        "majority": {
+          "calibration": {
+            "kind": "identity"
+          },
+          "deployment_cost": 1,
+          "family": "majority",
+          "grid_scores": [],
+          "parameters": {},
+          "test": {
+            "brier": 0.1269194340873853,
+            "calibration": [
+              {
+                "bin": 0,
+                "count": 354,
+                "mean_probability": 0.0840080971659919,
+                "observed_rate": 0.1440677966101695
+              }
+            ],
+            "confusion_matrix": [
+              [
+                303,
+                0
+              ],
+              [
+                51,
+                0
+              ]
+            ],
+            "ece": 0.06005969944417759,
+            "f1": 0.0,
+            "positives": 51,
+            "pr_auc_ap": 0.1440677966101695,
+            "precision": 0.0,
+            "recall": 0.0,
+            "roc_auc": 0.5,
+            "rows": 354,
+            "threshold": 0.5
+          },
+          "test_latency": {
+            "p50_ms": 0.04615,
+            "p95_ms": 0.051759999999999994,
+            "sample_size": 60
+          },
+          "threshold": 0.5,
+          "validation": {
+            "brier": 0.1977203158550378,
+            "calibration": [
+              {
+                "bin": 0,
+                "count": 96,
+                "mean_probability": 0.0840080971659919,
+                "observed_rate": 0.22916666666666666
+              }
+            ],
+            "confusion_matrix": [
+              [
+                74,
+                0
+              ],
+              [
+                22,
+                0
+              ]
+            ],
+            "ece": 0.14515856950067474,
+            "f1": 0.0,
+            "positives": 22,
+            "pr_auc_ap": 0.22916666666666666,
+            "precision": 0.0,
+            "recall": 0.0,
+            "roc_auc": 0.5,
+            "rows": 96,
+            "threshold": 0.5
+          },
+          "validation_latency": {
+            "p50_ms": 0.0294,
+            "p95_ms": 0.031849999999999996,
+            "sample_size": 60
+          }
+        },
+        "random_forest": {
+          "calibration": {
+            "intercept": -3.943413541493705,
+            "kind": "sigmoid",
+            "slope": 2.598570117710931
+          },
+          "deployment_cost": 600,
+          "family": "random_forest",
+          "grid_scores": [
+            {
+              "parameters": {
+                "max_depth": 3,
+                "min_samples_leaf": 8,
+                "n_estimators": 100
+              },
+              "tuning_ap": 0.2139400204382578
+            },
+            {
+              "parameters": {
+                "max_depth": 3,
+                "min_samples_leaf": 24,
+                "n_estimators": 100
+              },
+              "tuning_ap": 0.20930564558791753
+            },
+            {
+              "parameters": {
+                "max_depth": 6,
+                "min_samples_leaf": 8,
+                "n_estimators": 100
+              },
+              "tuning_ap": 0.2461134966706303
+            },
+            {
+              "parameters": {
+                "max_depth": 6,
+                "min_samples_leaf": 24,
+                "n_estimators": 100
+              },
+              "tuning_ap": 0.20977096143221174
+            }
+          ],
+          "parameters": {
+            "max_depth": 6,
+            "min_samples_leaf": 8,
+            "n_estimators": 100
+          },
+          "test": {
+            "brier": 0.13460602443854372,
+            "calibration": [
+              {
+                "bin": 0,
+                "count": 353,
+                "mean_probability": 0.040706159176797256,
+                "observed_rate": 0.141643059490085
+              },
+              {
+                "bin": 1,
+                "count": 1,
+                "mean_probability": 0.14980075637918533,
+                "observed_rate": 1.0
+              }
+            ],
+            "confusion_matrix": [
+              [
+                21,
+                282
+              ],
+              [
+                1,
+                50
+              ]
+            ],
+            "ece": 0.1030534606051169,
+            "f1": 0.26109660574412535,
+            "positives": 51,
+            "pr_auc_ap": 0.1634958761901048,
+            "precision": 0.15060240963855423,
+            "recall": 0.9803921568627451,
+            "roc_auc": 0.4790979097909791,
+            "rows": 354,
+            "threshold": 0.02082403947208266
+          },
+          "test_latency": {
+            "p50_ms": 2.24895,
+            "p95_ms": 3.1795449999999983,
+            "sample_size": 60
+          },
+          "threshold": 0.02082403947208266,
+          "validation": {
+            "brier": 0.21342066453813968,
+            "calibration": [
+              {
+                "bin": 0,
+                "count": 91,
+                "mean_probability": 0.03295815056018366,
+                "observed_rate": 0.23076923076923078
+              },
+              {
+                "bin": 1,
+                "count": 5,
+                "mean_probability": 0.13544117792235086,
+                "observed_rate": 0.2
+              }
+            ],
+            "confusion_matrix": [
+              [
+                0,
+                74
+              ],
+              [
+                0,
+                22
+              ]
+            ],
+            "ece": 0.1908708584313701,
+            "f1": 0.3728813559322034,
+            "positives": 22,
+            "pr_auc_ap": 0.25605006048835705,
+            "precision": 0.22916666666666666,
+            "recall": 1.0,
+            "roc_auc": 0.5006142506142507,
+            "rows": 96,
+            "threshold": 0.02082403947208266
+          },
+          "validation_latency": {
+            "p50_ms": 2.4593999999999996,
+            "p95_ms": 4.787205,
+            "sample_size": 60
+          }
+        },
+        "xgboost": {
+          "calibration": {
+            "intercept": -4.39119818028714,
+            "kind": "sigmoid",
+            "slope": 4.062969477927673
+          },
+          "deployment_cost": 480,
+          "family": "xgboost",
+          "grid_scores": [
+            {
+              "parameters": {
+                "learning_rate": 0.05,
+                "max_depth": 2,
+                "n_estimators": 60
+              },
+              "tuning_ap": 0.20390855947121928
+            },
+            {
+              "parameters": {
+                "learning_rate": 0.05,
+                "max_depth": 2,
+                "n_estimators": 120
+              },
+              "tuning_ap": 0.2015068402950494
+            },
+            {
+              "parameters": {
+                "learning_rate": 0.05,
+                "max_depth": 4,
+                "n_estimators": 60
+              },
+              "tuning_ap": 0.2840986394557823
+            },
+            {
+              "parameters": {
+                "learning_rate": 0.05,
+                "max_depth": 4,
+                "n_estimators": 120
+              },
+              "tuning_ap": 0.3077067669172932
+            },
+            {
+              "parameters": {
+                "learning_rate": 0.15,
+                "max_depth": 2,
+                "n_estimators": 60
+              },
+              "tuning_ap": 0.20183473064851518
+            },
+            {
+              "parameters": {
+                "learning_rate": 0.15,
+                "max_depth": 2,
+                "n_estimators": 120
+              },
+              "tuning_ap": 0.2868338703256551
+            },
+            {
+              "parameters": {
+                "learning_rate": 0.15,
+                "max_depth": 4,
+                "n_estimators": 60
+              },
+              "tuning_ap": 0.279747230170959
+            },
+            {
+              "parameters": {
+                "learning_rate": 0.15,
+                "max_depth": 4,
+                "n_estimators": 120
+              },
+              "tuning_ap": 0.3221028971028971
+            }
+          ],
+          "parameters": {
+            "learning_rate": 0.15,
+            "max_depth": 4,
+            "n_estimators": 120
+          },
+          "test": {
+            "brier": 0.13981868857761703,
+            "calibration": [
+              {
+                "bin": 0,
+                "count": 326,
+                "mean_probability": 0.018255251978659924,
+                "observed_rate": 0.1441717791411043
+              },
+              {
+                "bin": 1,
+                "count": 25,
+                "mean_probability": 0.20759971573309988,
+                "observed_rate": 0.12
+              },
+              {
+                "bin": 2,
+                "count": 3,
+                "mean_probability": 0.32809965780607514,
+                "observed_rate": 0.3333333333333333
+              }
+            ],
+            "confusion_matrix": [
+              [
+                81,
+                222
+              ],
+              [
+                11,
+                40
+              ]
+            ],
+            "ece": 0.12218780162391564,
+            "f1": 0.25559105431309903,
+            "positives": 51,
+            "pr_auc_ap": 0.15211789585413388,
+            "precision": 0.15267175572519084,
+            "recall": 0.7843137254901961,
+            "roc_auc": 0.49106969520481464,
+            "rows": 354,
+            "threshold": 0.01279249040707704
+          },
+          "test_latency": {
+            "p50_ms": 0.6575,
+            "p95_ms": 1.025515,
+            "sample_size": 60
+          },
+          "threshold": 0.01279249040707704,
+          "validation": {
+            "brier": 0.22345036675866173,
+            "calibration": [
+              {
+                "bin": 0,
+                "count": 95,
+                "mean_probability": 0.021423110937951774,
+                "observed_rate": 0.23157894736842105
+              },
+              {
+                "bin": 3,
+                "count": 1,
+                "mean_probability": 0.3769238385213249,
+                "observed_rate": 0.0
+              }
+            ],
+            "confusion_matrix": [
+              [
+                11,
+                63
+              ],
+              [
+                2,
+                20
+              ]
+            ],
+            "ece": 0.21189300311891568,
+            "f1": 0.38095238095238093,
+            "positives": 22,
+            "pr_auc_ap": 0.2277659656390334,
+            "precision": 0.24096385542168675,
+            "recall": 0.9090909090909091,
+            "roc_auc": 0.4975429975429975,
+            "rows": 96,
+            "threshold": 0.01279249040707704
+          },
+          "validation_latency": {
+            "p50_ms": 0.5231,
+            "p95_ms": 1.0920599999999996,
+            "sample_size": 60
+          }
+        }
+      },
+      "repositories": {
+        "test": [
+          "actions/cache",
+          "actions/setup-node",
+          "actions/setup-python",
+          "pallets/flask"
+        ],
+        "train": [
+          "actions/cache",
+          "actions/setup-node",
+          "actions/setup-python",
+          "pallets/flask"
+        ],
+        "validation": [
+          "actions/cache",
+          "actions/setup-node",
+          "actions/setup-python",
+          "pallets/flask"
+        ]
+      },
+      "selected": "decision_tree",
+      "training": {
+        "negatives": 905,
+        "positives": 83,
+        "rows": 988
+      },
+      "validation_stages": {
+        "calibrate": {
+          "positives": 3,
+          "rows": 94
+        },
+        "select": {
+          "positives": 22,
+          "rows": 96
+        },
+        "tune": {
+          "positives": 14,
+          "rows": 116
+        }
+      }
+    },
+    "cross_repository": {
+      "coverage": {
+        "test": {
+          "abstained": 0,
+          "eligible": 80,
+          "total": 80
+        },
+        "train": {
+          "abstained": 44,
+          "eligible": 710,
+          "total": 754
+        },
+        "validation": {
+          "abstained": 0,
+          "eligible": 111,
+          "total": 111
+        }
+      },
+      "models": {
+        "decision_tree": {
+          "calibration": {
+            "intercept": -3.65567299422195,
+            "kind": "sigmoid",
+            "slope": 2.091084346593904
+          },
+          "deployment_cost": 4,
+          "family": "decision_tree",
+          "grid_scores": [
+            {
+              "parameters": {
+                "max_depth": 2,
+                "min_samples_leaf": 12
+              },
+              "tuning_ap": 0.12571428571428572
+            },
+            {
+              "parameters": {
+                "max_depth": 2,
+                "min_samples_leaf": 32
+              },
+              "tuning_ap": 0.12571428571428572
+            },
+            {
+              "parameters": {
+                "max_depth": 4,
+                "min_samples_leaf": 12
+              },
+              "tuning_ap": 0.1607142857142857
+            },
+            {
+              "parameters": {
+                "max_depth": 4,
+                "min_samples_leaf": 32
+              },
+              "tuning_ap": 0.12571428571428572
+            },
+            {
+              "parameters": {
+                "max_depth": 6,
+                "min_samples_leaf": 12
+              },
+              "tuning_ap": 0.1607142857142857
+            },
+            {
+              "parameters": {
+                "max_depth": 6,
+                "min_samples_leaf": 32
+              },
+              "tuning_ap": 0.12571428571428572
+            }
+          ],
+          "parameters": {
+            "max_depth": 4,
+            "min_samples_leaf": 12
+          },
+          "test": {
+            "brier": 0.1238185898188054,
+            "calibration": [
+              {
+                "bin": 0,
+                "count": 68,
+                "mean_probability": 0.029784692329591717,
+                "observed_rate": 0.14705882352941177
+              },
+              {
+                "bin": 1,
+                "count": 12,
+                "mean_probability": 0.164844303599798,
+                "observed_rate": 0.0
+              }
+            ],
+            "confusion_matrix": [
+              [
+                58,
+                12
+              ],
+              [
+                10,
+                0
+              ]
+            ],
+            "ece": 0.12440965705981674,
+            "f1": 0.0,
+            "positives": 10,
+            "pr_auc_ap": 0.125,
+            "precision": 0.0,
+            "recall": 0.0,
+            "roc_auc": 0.38571428571428573,
+            "rows": 80,
+            "threshold": 0.164844303599798
+          },
+          "test_latency": {
+            "p50_ms": 0.08875,
+            "p95_ms": 0.2957449999999999,
+            "sample_size": 60
+          },
+          "threshold": 0.164844303599798,
+          "validation": {
+            "brier": 0.2105893028011391,
+            "calibration": [
+              {
+                "bin": 0,
+                "count": 17,
+                "mean_probability": 0.02519300811188968,
+                "observed_rate": 0.17647058823529413
+              },
+              {
+                "bin": 1,
+                "count": 18,
+                "mean_probability": 0.16484430359979801,
+                "observed_rate": 0.3333333333333333
+              }
+            ],
+            "confusion_matrix": [
+              [
+                14,
+                12
+              ],
+              [
+                3,
+                6
+              ]
+            ],
+            "ece": 0.16012918278004318,
+            "f1": 0.4444444444444444,
+            "positives": 9,
+            "pr_auc_ap": 0.30793650793650795,
+            "precision": 0.3333333333333333,
+            "recall": 0.6666666666666666,
+            "roc_auc": 0.6025641025641025,
+            "rows": 35,
+            "threshold": 0.164844303599798
+          },
+          "validation_latency": {
+            "p50_ms": 0.08055000000000001,
+            "p95_ms": 0.09938999999999998,
+            "sample_size": 60
+          }
+        },
+        "historical": {
+          "calibration": {
+            "kind": "identity"
+          },
+          "deployment_cost": 1,
+          "family": "historical",
+          "grid_scores": [],
+          "parameters": {},
+          "test": {
+            "brier": 0.10958652819367423,
+            "calibration": [
+              {
+                "bin": 0,
+                "count": 22,
+                "mean_probability": 0.09611963460238539,
+                "observed_rate": 0.13636363636363635
+              },
+              {
+                "bin": 1,
+                "count": 58,
+                "mean_probability": 0.16635189297487263,
+                "observed_rate": 0.1206896551724138
+              }
+            ],
+            "confusion_matrix": [
+              [
+                70,
+                0
+              ],
+              [
+                10,
+                0
+              ]
+            ],
+            "ece": 0.04417222289112667,
+            "f1": 0.0,
+            "positives": 10,
+            "pr_auc_ap": 0.1882355592191658,
+            "precision": 0.0,
+            "recall": 0.0,
+            "roc_auc": 0.5614285714285714,
+            "rows": 80,
+            "threshold": 0.2413793103448276
+          },
+          "test_latency": {
+            "p50_ms": 0.03685,
+            "p95_ms": 0.040525,
+            "sample_size": 60
+          },
+          "threshold": 0.2413793103448276,
+          "validation": {
+            "brier": 0.19285410271377598,
+            "calibration": [
+              {
+                "bin": 1,
+                "count": 26,
+                "mean_probability": 0.2427326368213068,
+                "observed_rate": 0.3076923076923077
+              },
+              {
+                "bin": 2,
+                "count": 9,
+                "mean_probability": 0.25933226192727044,
+                "observed_rate": 0.1111111111111111
+              }
+            ],
+            "confusion_matrix": [
+              [
+                0,
+                26
+              ],
+              [
+                0,
+                9
+              ]
+            ],
+            "ece": 0.08636976571404165,
+            "f1": 0.4090909090909091,
+            "positives": 9,
+            "pr_auc_ap": 0.21886196973916272,
+            "precision": 0.2571428571428571,
+            "recall": 1.0,
+            "roc_auc": 0.3376068376068376,
+            "rows": 35,
+            "threshold": 0.2413793103448276
+          },
+          "validation_latency": {
+            "p50_ms": 0.02905,
+            "p95_ms": 0.031325,
+            "sample_size": 60
+          }
+        },
+        "logistic": {
+          "calibration": {
+            "intercept": -3.033667725972426,
+            "kind": "sigmoid",
+            "slope": 0.8552586016616759
+          },
+          "deployment_cost": 1,
+          "family": "logistic",
+          "grid_scores": [
+            {
+              "parameters": {
+                "C": 0.01
+              },
+              "tuning_ap": 0.13354037267080743
+            },
+            {
+              "parameters": {
+                "C": 0.1
+              },
+              "tuning_ap": 0.13354037267080743
+            },
+            {
+              "parameters": {
+                "C": 1.0
+              },
+              "tuning_ap": 0.13354037267080743
+            },
+            {
+              "parameters": {
+                "C": 10.0
+              },
+              "tuning_ap": 0.13354037267080743
+            }
+          ],
+          "parameters": {
+            "C": 0.01
+          },
+          "test": {
+            "brier": 0.11248211085723403,
+            "calibration": [
+              {
+                "bin": 0,
+                "count": 80,
+                "mean_probability": 0.07004009481886964,
+                "observed_rate": 0.125
+              }
+            ],
+            "confusion_matrix": [
+              [
+                70,
+                0
+              ],
+              [
+                10,
+                0
+              ]
+            ],
+            "ece": 0.054959905181130364,
+            "f1": 0.0,
+            "positives": 10,
+            "pr_auc_ap": 0.11676379905257363,
+            "precision": 0.0,
+            "recall": 0.0,
+            "roc_auc": 0.4221428571428571,
+            "rows": 80,
+            "threshold": 0.07602209568867548
+          },
+          "test_latency": {
+            "p50_ms": 0.18805,
+            "p95_ms": 0.26072499999999976,
+            "sample_size": 60
+          },
+          "threshold": 0.07602209568867548,
+          "validation": {
+            "brier": 0.22399038480482156,
+            "calibration": [
+              {
+                "bin": 0,
+                "count": 35,
+                "mean_probability": 0.07527809269614641,
+                "observed_rate": 0.2571428571428571
+              }
+            ],
+            "confusion_matrix": [
+              [
+                15,
+                11
+              ],
+              [
+                3,
+                6
+              ]
+            ],
+            "ece": 0.1818647644467107,
+            "f1": 0.46153846153846156,
+            "positives": 9,
+            "pr_auc_ap": 0.32354808590102707,
+            "precision": 0.35294117647058826,
+            "recall": 0.6666666666666666,
+            "roc_auc": 0.594017094017094,
+            "rows": 35,
+            "threshold": 0.07602209568867548
+          },
+          "validation_latency": {
+            "p50_ms": 0.08654999999999999,
+            "p95_ms": 0.105715,
+            "sample_size": 60
+          }
+        },
+        "majority": {
+          "calibration": {
+            "kind": "identity"
+          },
+          "deployment_cost": 1,
+          "family": "majority",
+          "grid_scores": [],
+          "parameters": {},
+          "test": {
+            "brier": 0.11150267804007138,
+            "calibration": [
+              {
+                "bin": 0,
+                "count": 80,
+                "mean_probability": 0.07887323943661972,
+                "observed_rate": 0.125
+              }
+            ],
+            "confusion_matrix": [
+              [
+                70,
+                0
+              ],
+              [
+                10,
+                0
+              ]
+            ],
+            "ece": 0.046126760563380276,
+            "f1": 0.0,
+            "positives": 10,
+            "pr_auc_ap": 0.125,
+            "precision": 0.0,
+            "recall": 0.0,
+            "roc_auc": 0.5,
+            "rows": 80,
+            "threshold": 0.5
+          },
+          "test_latency": {
+            "p50_ms": 0.03275,
+            "p95_ms": 0.03982499999999999,
+            "sample_size": 60
+          },
+          "threshold": 0.5,
+          "validation": {
+            "brier": 0.22280046476039334,
+            "calibration": [
+              {
+                "bin": 0,
+                "count": 35,
+                "mean_probability": 0.07887323943661971,
+                "observed_rate": 0.2571428571428571
+              }
+            ],
+            "confusion_matrix": [
+              [
+                26,
+                0
+              ],
+              [
+                9,
+                0
+              ]
+            ],
+            "ece": 0.1782696177062374,
+            "f1": 0.0,
+            "positives": 9,
+            "pr_auc_ap": 0.2571428571428571,
+            "precision": 0.0,
+            "recall": 0.0,
+            "roc_auc": 0.5,
+            "rows": 35,
+            "threshold": 0.5
+          },
+          "validation_latency": {
+            "p50_ms": 0.0565,
+            "p95_ms": 0.06701499999999998,
+            "sample_size": 60
+          }
+        },
+        "random_forest": {
+          "calibration": {
+            "intercept": -3.6167446393727727,
+            "kind": "sigmoid",
+            "slope": 1.8675482078370356
+          },
+          "deployment_cost": 300,
+          "family": "random_forest",
+          "grid_scores": [
+            {
+              "parameters": {
+                "max_depth": 3,
+                "min_samples_leaf": 8,
+                "n_estimators": 100
+              },
+              "tuning_ap": 0.1763392857142857
+            },
+            {
+              "parameters": {
+                "max_depth": 3,
+                "min_samples_leaf": 24,
+                "n_estimators": 100
+              },
+              "tuning_ap": 0.1763392857142857
+            },
+            {
+              "parameters": {
+                "max_depth": 6,
+                "min_samples_leaf": 8,
+                "n_estimators": 100
+              },
+              "tuning_ap": 0.1763392857142857
+            },
+            {
+              "parameters": {
+                "max_depth": 6,
+                "min_samples_leaf": 24,
+                "n_estimators": 100
+              },
+              "tuning_ap": 0.1763392857142857
+            }
+          ],
+          "parameters": {
+            "max_depth": 3,
+            "min_samples_leaf": 8,
+            "n_estimators": 100
+          },
+          "test": {
+            "brier": 0.11618976726245096,
+            "calibration": [
+              {
+                "bin": 0,
+                "count": 80,
+                "mean_probability": 0.05919312921297938,
+                "observed_rate": 0.125
+              }
+            ],
+            "confusion_matrix": [
+              [
+                65,
+                5
+              ],
+              [
+                10,
+                0
+              ]
+            ],
+            "ece": 0.06580687078702062,
+            "f1": 0.0,
+            "positives": 10,
+            "pr_auc_ap": 0.13220588235294117,
+            "precision": 0.0,
+            "recall": 0.0,
+            "roc_auc": 0.45999999999999996,
+            "rows": 80,
+            "threshold": 0.11518072603737425
+          },
+          "test_latency": {
+            "p50_ms": 2.4638,
+            "p95_ms": 6.890779999999996,
+            "sample_size": 60
+          },
+          "threshold": 0.11518072603737425,
+          "validation": {
+            "brier": 0.21656361914958203,
+            "calibration": [
+              {
+                "bin": 0,
+                "count": 35,
+                "mean_probability": 0.08432740199647669,
+                "observed_rate": 0.2571428571428571
+              }
+            ],
+            "confusion_matrix": [
+              [
+                16,
+                10
+              ],
+              [
+                3,
+                6
+              ]
+            ],
+            "ece": 0.17281545514638041,
+            "f1": 0.48,
+            "positives": 9,
+            "pr_auc_ap": 0.34206349206349207,
+            "precision": 0.375,
+            "recall": 0.6666666666666666,
+            "roc_auc": 0.6367521367521367,
+            "rows": 35,
+            "threshold": 0.11518072603737425
+          },
+          "validation_latency": {
+            "p50_ms": 2.6427,
+            "p95_ms": 4.136765,
+            "sample_size": 60
+          }
+        },
+        "xgboost": {
+          "calibration": {
+            "intercept": -3.5377568703298428,
+            "kind": "sigmoid",
+            "slope": 1.9046936345179106
+          },
+          "deployment_cost": 240,
+          "family": "xgboost",
+          "grid_scores": [
+            {
+              "parameters": {
+                "learning_rate": 0.05,
+                "max_depth": 2,
+                "n_estimators": 60
+              },
+              "tuning_ap": 0.1763392857142857
+            },
+            {
+              "parameters": {
+                "learning_rate": 0.05,
+                "max_depth": 2,
+                "n_estimators": 120
+              },
+              "tuning_ap": 0.2607142857142857
+            },
+            {
+              "parameters": {
+                "learning_rate": 0.05,
+                "max_depth": 4,
+                "n_estimators": 60
+              },
+              "tuning_ap": 0.2607142857142857
+            },
+            {
+              "parameters": {
+                "learning_rate": 0.05,
+                "max_depth": 4,
+                "n_estimators": 120
+              },
+              "tuning_ap": 0.2607142857142857
+            },
+            {
+              "parameters": {
+                "learning_rate": 0.15,
+                "max_depth": 2,
+                "n_estimators": 60
+              },
+              "tuning_ap": 0.2607142857142857
+            },
+            {
+              "parameters": {
+                "learning_rate": 0.15,
+                "max_depth": 2,
+                "n_estimators": 120
+              },
+              "tuning_ap": 0.2607142857142857
+            },
+            {
+              "parameters": {
+                "learning_rate": 0.15,
+                "max_depth": 4,
+                "n_estimators": 60
+              },
+              "tuning_ap": 0.2607142857142857
+            },
+            {
+              "parameters": {
+                "learning_rate": 0.15,
+                "max_depth": 4,
+                "n_estimators": 120
+              },
+              "tuning_ap": 0.2607142857142857
+            }
+          ],
+          "parameters": {
+            "learning_rate": 0.05,
+            "max_depth": 2,
+            "n_estimators": 120
+          },
+          "test": {
+            "brier": 0.11795205903429226,
+            "calibration": [
+              {
+                "bin": 0,
+                "count": 71,
+                "mean_probability": 0.04620845602334873,
+                "observed_rate": 0.14084507042253522
+              },
+              {
+                "bin": 1,
+                "count": 9,
+                "mean_probability": 0.13919322541227996,
+                "observed_rate": 0.0
+              }
+            ],
+            "confusion_matrix": [
+              [
+                64,
+                6
+              ],
+              [
+                10,
+                0
+              ]
+            ],
+            "ece": 0.09964923313815952,
+            "f1": 0.0,
+            "positives": 10,
+            "pr_auc_ap": 0.11884615384615385,
+            "precision": 0.0,
+            "recall": 0.0,
+            "roc_auc": 0.4114285714285714,
+            "rows": 80,
+            "threshold": 0.13668432578422138
+          },
+          "test_latency": {
+            "p50_ms": 0.2965,
+            "p95_ms": 0.6292149999999994,
+            "sample_size": 60
+          },
+          "threshold": 0.13668432578422138,
+          "validation": {
+            "brier": 0.21295358478019266,
+            "calibration": [
+              {
+                "bin": 0,
+                "count": 17,
+                "mean_probability": 0.0463822856909469,
+                "observed_rate": 0.17647058823529413
+              },
+              {
+                "bin": 1,
+                "count": 18,
+                "mean_probability": 0.13593427242514722,
+                "observed_rate": 0.3333333333333333
+              }
+            ],
+            "confusion_matrix": [
+              [
+                16,
+                10
+              ],
+              [
+                3,
+                6
+              ]
+            ],
+            "ece": 0.16470526398860721,
+            "f1": 0.48,
+            "positives": 9,
+            "pr_auc_ap": 0.33825396825396825,
+            "precision": 0.375,
+            "recall": 0.6666666666666666,
+            "roc_auc": 0.6196581196581197,
+            "rows": 35,
+            "threshold": 0.13668432578422138
+          },
+          "validation_latency": {
+            "p50_ms": 0.3146,
+            "p95_ms": 0.4508099999999999,
+            "sample_size": 60
+          }
+        }
+      },
+      "repositories": {
+        "test": [
+          "pallets/flask"
+        ],
+        "train": [
+          "actions/cache",
+          "actions/setup-python"
+        ],
+        "validation": [
+          "actions/setup-node"
+        ]
+      },
+      "selected": "xgboost",
+      "training": {
+        "negatives": 654,
+        "positives": 56,
+        "rows": 710
+      },
+      "validation_stages": {
+        "calibrate": {
+          "positives": 1,
+          "rows": 13
+        },
+        "select": {
+          "positives": 9,
+          "rows": 35
+        },
+        "tune": {
+          "positives": 4,
+          "rows": 28
+        }
+      }
+    }
+  },
+  "task": "ci_build_failure"
+}

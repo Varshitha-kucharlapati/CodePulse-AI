@@ -1,0 +1,22 @@
+{
+  "PySnooper": {
+    "checkout_head": "4be5c156ffc3315011c42ba521c4d8487052d289",
+    "origin": "https://github.com/cool-RR/PySnooper.git"
+  },
+  "black": {
+    "checkout_head": "1e4ab756e6fa080d98b15776b713a9756022f2fa",
+    "origin": "https://github.com/psf/black.git"
+  },
+  "cookiecutter": {
+    "checkout_head": "c88fbe921c97c58b65f1883ba90a0ab53cc91b34",
+    "origin": "https://github.com/cookiecutter/cookiecutter.git"
+  },
+  "thefuck": {
+    "checkout_head": "c7e7e1d884d3bb241ea6448f72a989434c2a35ec",
+    "origin": "https://github.com/nvbn/thefuck.git"
+  },
+  "tqdm": {
+    "checkout_head": "9cf5a12b1f955468a17f0ba3c59092b23e4258ac",
+    "origin": "https://github.com/tqdm/tqdm.git"
+  }
+}

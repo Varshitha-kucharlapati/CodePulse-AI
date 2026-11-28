@@ -1,0 +1,23 @@
+{
+  "seed": 73,
+  "validation_fractions": [0.4, 0.7],
+  "selection": {
+    "ap_tolerance": 0.02,
+    "brier_tolerance": 0.005,
+    "tree_depth_budget": 1000
+  },
+  "grids": {
+    "logistic": { "C": [0.01, 0.1, 1.0, 10.0] },
+    "decision_tree": { "max_depth": [2, 4, 6], "min_samples_leaf": [12, 32] },
+    "random_forest": {
+      "max_depth": [3, 6],
+      "min_samples_leaf": [8, 24],
+      "n_estimators": [100]
+    },
+    "xgboost": {
+      "max_depth": [2, 4],
+      "learning_rate": [0.05, 0.15],
+      "n_estimators": [60, 120]
+    }
+  }
+}

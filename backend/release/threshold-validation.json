@@ -1,0 +1,44 @@
+{
+  "bands": {
+    "high": {
+      "builds": 6,
+      "failures": 0,
+      "mean_probability": 0.14275495060941545,
+      "observed_failure_rate": 0.0
+    },
+    "low": {
+      "builds": 66,
+      "failures": 10,
+      "mean_probability": 0.044710657703626255,
+      "observed_failure_rate": 0.15151515151515152
+    },
+    "moderate": {
+      "builds": 8,
+      "failures": 0,
+      "mean_probability": 0.09076328678405664,
+      "observed_failure_rate": 0.0
+    }
+  },
+  "dataset_manifest_sha256": "6b25eeef44404b5c8d23e7596c547e2eb9cba46767e8d2bef06024879acc852a",
+  "model_artifact_checksums": {
+    "feature-schema.json": "1ca1abd8e761efea0aab04d9e71b1c42537d66296ae10ab025d5f2b6d0082536",
+    "model.json": "6c729656b814bfe0d861e21197b16bff84cfeaa4173d6bacd861d5c33ba39b34",
+    "preprocessing.json": "040529b6e1a56d568bec4fe844bfc0b3052d3519b53be73d3dd193bef064e604",
+    "training-config.json": "81df0f4917b7d3a6a13290ed41e55f359817ae2c20148672f0432da9926e7e2e"
+  },
+  "model_version": "ci-ce0be6ea86fa874b",
+  "ordered_observed_failure_rates": false,
+  "policy": {
+    "affected_module_limit": 10,
+    "criticality": 0.2,
+    "high_probability": 0.13668432578422138,
+    "low_probability": 0.05,
+    "minimum_history": 10,
+    "minimum_line_coverage": 0.8
+  },
+  "policy_version": "release-risk/1",
+  "repositories": [
+    "pallets/flask"
+  ],
+  "scope": "probability_bands_only_on_unseen_repository_ci_builds"
+}

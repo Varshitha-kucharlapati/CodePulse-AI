@@ -1,0 +1,12 @@
+package-lock.json
+dist
+node_modules
+.venv
+data-processing/reference/
+data-processing/reference-inputs/
+backend/prediction/artifacts/
+backend/release/threshold-validation.json
+machine-learning/ci-evaluation.json
+machine-learning/ci-evaluation.md
+machine-learning/deep-evaluation.md
+machine-learning/deep-evaluation.json

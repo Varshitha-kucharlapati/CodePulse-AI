@@ -1,0 +1,29 @@
+{
+  "authorization": "User-authorized CodePulse dataset task; isolated source snapshot; PostgreSQL disposable test databases.",
+  "candidates": [
+    "testing/test_database_integration.py::test_migrations_round_trip",
+    "testing/test_database_integration.py::test_prediction_provenance_outputs_and_audit",
+    "testing/test_database_integration.py::test_repository_graph_and_ci_reject_mismatched_references",
+    "testing/test_database_integration.py::test_rls_denies_cross_tenant_reads_writes_and_context_leaks",
+    "testing/test_database_integration.py::test_viewer_can_read_but_cannot_write"
+  ],
+  "candidates_at": "2026-11-27T13:59:52.331537Z",
+  "classification": "real",
+  "dependency_lock_sha256": "2ddbb40ca7dfef6f1a7d2596f9389ca886e19ce8547c16a342d9585a31eb1911",
+  "exit_code": 0,
+  "git_tree": "7486e3ae8e81b50fe7d0d8e7bc6decf7e53df384",
+  "junit_file": "894d2bced68f4f939aa46977c72faf71.xml",
+  "kind": "controlled_pytest",
+  "observed_at": "2026-11-27T14:00:05.876034Z",
+  "pytest": "pytest 8.4.1",
+  "pytest_targets": [
+    "testing/test_database_integration.py"
+  ],
+  "python": "3.12.7",
+  "raw_junit_sha256": "8176fd67507409c6f5012728a780e7dccf5b274fa6210fe4302aac1271b034cb",
+  "repository": "codepulse/controlled",
+  "run_id": "894d2bced68f4f939aa46977c72faf71",
+  "sha": "c239aa081292b3e34e1fcad3e0f53fcef64bec63",
+  "sha256": "c9c81aabd86c227685b59d3c8cfc18497161cc43a53fe3120a86d5816fa33c29",
+  "started_at": "2026-11-27T13:59:52.357127Z"
+}

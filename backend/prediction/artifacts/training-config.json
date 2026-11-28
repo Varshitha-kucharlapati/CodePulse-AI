@@ -1,0 +1,61 @@
+{
+  "dataset_manifest_sha256": "6b25eeef44404b5c8d23e7596c547e2eb9cba46767e8d2bef06024879acc852a",
+  "grids": {
+    "decision_tree": {
+      "max_depth": [
+        2,
+        4,
+        6
+      ],
+      "min_samples_leaf": [
+        12,
+        32
+      ]
+    },
+    "logistic": {
+      "C": [
+        0.01,
+        0.1,
+        1.0,
+        10.0
+      ]
+    },
+    "random_forest": {
+      "max_depth": [
+        3,
+        6
+      ],
+      "min_samples_leaf": [
+        8,
+        24
+      ],
+      "n_estimators": [
+        100
+      ]
+    },
+    "xgboost": {
+      "learning_rate": [
+        0.05,
+        0.15
+      ],
+      "max_depth": [
+        2,
+        4
+      ],
+      "n_estimators": [
+        60,
+        120
+      ]
+    }
+  },
+  "seed": 73,
+  "selection": {
+    "ap_tolerance": 0.02,
+    "brier_tolerance": 0.005,
+    "tree_depth_budget": 1000
+  },
+  "validation_fractions": [
+    0.4,
+    0.7
+  ]
+}

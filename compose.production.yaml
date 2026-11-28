@@ -1,0 +1,106 @@
+# Use with compose.yaml and .env.production.
+x-production-runtime: &production_runtime
+  POSTGRES_USER: codepulse_app
+  POSTGRES_PASSWORD: !reset null
+  POSTGRES_PASSWORD_FILE: /run/secrets/runtime_password
+  CODEPULSE_ENV: production
+  AUTH_PUBLIC_ORIGIN: ${AUTH_PUBLIC_ORIGIN:?Set AUTH_PUBLIC_ORIGIN to your HTTPS origin}
+  AUTH_TRUSTED_PROXIES: 172.30.37.3
+  CODEPULSE_PUBLIC_URL: ${AUTH_PUBLIC_ORIGIN:?Set AUTH_PUBLIC_ORIGIN to your HTTPS origin}
+
+services:
+  db:
+    restart: unless-stopped
+    ports: !reset []
+    environment:
+      POSTGRES_PASSWORD: !reset null
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+    secrets: [postgres_password]
+  mlflow:
+    restart: unless-stopped
+    ports: !reset []
+  migrate:
+    image: ${CODEPULSE_API_IMAGE:?Set CODEPULSE_API_IMAGE to a released image}
+    pull_policy: missing
+    environment:
+      POSTGRES_PASSWORD: !reset null
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+      CODEPULSE_RUNTIME_DB_USER: codepulse_app
+      CODEPULSE_RUNTIME_DB_PASSWORD_FILE: /run/secrets/runtime_password
+    secrets: [postgres_password, runtime_password]
+  api:
+    image: ${CODEPULSE_API_IMAGE:?Set CODEPULSE_API_IMAGE to a released image}
+    build: !reset null
+    restart: unless-stopped
+    ports: !reset []
+    environment: *production_runtime
+    secrets: [runtime_password]
+  worker:
+    image: ${CODEPULSE_API_IMAGE:?Set CODEPULSE_API_IMAGE to a released image}
+    pull_policy: missing
+    restart: unless-stopped
+    environment: *production_runtime
+    secrets: [runtime_password]
+  web:
+    image: ${CODEPULSE_WEB_IMAGE:?Set CODEPULSE_WEB_IMAGE to a released image}
+    build: !reset null
+    restart: unless-stopped
+    ports: !reset []
+    volumes:
+      - ./infrastructure/nginx/production-real-ip.conf:/etc/nginx/codepulse/real-ip/production.conf:ro
+      - ./infrastructure/nginx/production-scheme.conf:/etc/nginx/codepulse/scheme/production.conf:ro
+    networks:
+      default:
+        ipv4_address: 172.30.37.3
+  edge:
+    image: caddy:2.11.4-alpine@sha256:6aeddd44c3078b0f9a35206472a11420648a79c184603ef95957d0a20044cb2b
+    restart: unless-stopped
+    environment:
+      CODEPULSE_DOMAIN: ${CODEPULSE_DOMAIN:?Set the public DNS hostname}
+      CODEPULSE_ACME_EMAIL: ${CODEPULSE_ACME_EMAIL:?Set the ACME contact email}
+    ports:
+      - "${CODEPULSE_BIND_ADDRESS:-0.0.0.0}:${CODEPULSE_HTTP_PORT:-80}:80"
+      - "${CODEPULSE_BIND_ADDRESS:-0.0.0.0}:${CODEPULSE_HTTPS_PORT:-443}:443"
+    volumes:
+      - ./infrastructure/Caddyfile:/etc/caddy/Caddyfile:ro
+      - tls_data:/data
+      - tls_config:/config
+    networks:
+      default:
+        ipv4_address: 172.30.37.2
+    depends_on:
+      web:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "wget",
+          "-q",
+          "-O",
+          "/dev/null",
+          "http://127.0.0.1:9080/healthz",
+        ]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    logging:
+      driver: local
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 172.30.37.0/24
+          ip_range: 172.30.37.128/25
+volumes:
+  tls_data:
+  tls_config:
+secrets:
+  postgres_password:
+    file: ${CODEPULSE_POSTGRES_SECRET_FILE:?Set an absolute host secret file}
+  runtime_password:
+    file: ${CODEPULSE_RUNTIME_SECRET_FILE:?Set an absolute host secret file}

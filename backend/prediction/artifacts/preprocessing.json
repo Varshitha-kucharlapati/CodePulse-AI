@@ -1,0 +1,130 @@
+{
+  "artifact_version": 1,
+  "categories": {},
+  "feature_names": [
+    "changed_files",
+    "changed_files__missing",
+    "added_lines",
+    "added_lines__missing",
+    "removed_lines",
+    "removed_lines__missing",
+    "python_complexity_delta",
+    "python_complexity_delta__missing",
+    "dependency_additions",
+    "dependency_additions__missing",
+    "dependency_removals",
+    "dependency_removals__missing",
+    "critical_files_changed",
+    "critical_files_changed__missing",
+    "repo_age_days",
+    "repo_age_days__missing",
+    "hours_since_previous_commit",
+    "hours_since_previous_commit__missing",
+    "prior_builds_30d",
+    "prior_builds_30d__missing",
+    "prior_build_failure_rate_30d",
+    "prior_build_failure_rate_30d__missing",
+    "prior_verified_labels_90d",
+    "prior_verified_labels_90d__missing",
+    "prior_verified_defects_90d",
+    "prior_verified_defects_90d__missing",
+    "prior_verified_defect_rate_90d",
+    "prior_verified_defect_rate_90d__missing",
+    "prior_test_executions_30d",
+    "prior_test_executions_30d__missing",
+    "prior_test_failure_rate_30d",
+    "prior_test_failure_rate_30d__missing",
+    "prior_line_coverage",
+    "prior_line_coverage__missing"
+  ],
+  "level": "commit",
+  "numeric": {
+    "added_lines": {
+      "center": 0.0,
+      "fill": 0,
+      "scale": 1
+    },
+    "changed_files": {
+      "center": 0.0,
+      "fill": 0,
+      "scale": 1
+    },
+    "critical_files_changed": {
+      "center": 0.0,
+      "fill": 0,
+      "scale": 1
+    },
+    "dependency_additions": {
+      "center": 0.0,
+      "fill": 0,
+      "scale": 1
+    },
+    "dependency_removals": {
+      "center": 0.0,
+      "fill": 0,
+      "scale": 1
+    },
+    "hours_since_previous_commit": {
+      "center": 0.0,
+      "fill": 0,
+      "scale": 1
+    },
+    "prior_build_failure_rate_30d": {
+      "center": 0.09913063123716463,
+      "fill": 0.029304422498926577,
+      "scale": 0.15666871389090165
+    },
+    "prior_builds_30d": {
+      "center": 80.82394366197182,
+      "fill": 89.0,
+      "scale": 46.52182575707314
+    },
+    "prior_line_coverage": {
+      "center": 0.0,
+      "fill": 0,
+      "scale": 1
+    },
+    "prior_test_executions_30d": {
+      "center": 0.0,
+      "fill": 0,
+      "scale": 1
+    },
+    "prior_test_failure_rate_30d": {
+      "center": 0.0,
+      "fill": 0,
+      "scale": 1
+    },
+    "prior_verified_defect_rate_90d": {
+      "center": 0.0,
+      "fill": 0,
+      "scale": 1
+    },
+    "prior_verified_defects_90d": {
+      "center": 0.0,
+      "fill": 0,
+      "scale": 1
+    },
+    "prior_verified_labels_90d": {
+      "center": 0.0,
+      "fill": 0,
+      "scale": 1
+    },
+    "python_complexity_delta": {
+      "center": 0.0,
+      "fill": 0,
+      "scale": 1
+    },
+    "removed_lines": {
+      "center": 0.0,
+      "fill": 0,
+      "scale": 1
+    },
+    "repo_age_days": {
+      "center": 0.0,
+      "fill": 0,
+      "scale": 1
+    }
+  },
+  "schema_version": "codepulse-features/1.0",
+  "training_count": 710
+}

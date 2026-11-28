@@ -1,0 +1,1563 @@
+{
+  "budget_ms": 75,
+  "controlled": [
+    {
+      "changed": ["core"],
+      "critical_modules": ["app.billing", "app.core"],
+      "observed_coverage": {
+        "test_a_smoke": ["app.core"],
+        "test_b_slow": ["app.core"],
+        "test_c_billing": ["app.billing"],
+        "test_d_ui": ["app.ui"],
+        "test_e_fast_unrelated": ["app.logging_helper"],
+        "test_f_inventory": ["app.inventory"]
+      },
+      "outcomes": {
+        "test_a_smoke": ["failed", 12],
+        "test_b_slow": ["failed", 122],
+        "test_c_billing": ["passed", 36],
+        "test_d_ui": ["passed", 46],
+        "test_e_fast_unrelated": ["passed", 9],
+        "test_f_inventory": ["passed", 57]
+      },
+      "prior_coverage": {
+        "test_a_smoke": ["app.core"],
+        "test_b_slow": ["app.core"],
+        "test_c_billing": ["app.billing"],
+        "test_d_ui": ["app.ui"],
+        "test_e_fast_unrelated": ["app.logging_helper"],
+        "test_f_inventory": ["app.inventory"]
+      },
+      "prior_outcomes": {
+        "test_a_smoke": ["passed", 11],
+        "test_b_slow": ["passed", 121],
+        "test_c_billing": ["passed", 37],
+        "test_d_ui": ["passed", 46],
+        "test_e_fast_unrelated": ["passed", 10],
+        "test_f_inventory": ["passed", 56]
+      },
+      "results": {
+        "all": {
+          "critical_module_coverage_percent": 100.0,
+          "failing_tests_detected_percent": 100.0,
+          "missed_failures": 0,
+          "order": [
+            "test_a_smoke",
+            "test_b_slow",
+            "test_c_billing",
+            "test_d_ui",
+            "test_e_fast_unrelated",
+            "test_f_inventory"
+          ],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 0.0,
+          "time_to_first_failure_ms": 12,
+          "total_test_execution_ms": 282
+        },
+        "budget_optimizer": {
+          "critical_module_coverage_percent": 100.0,
+          "failing_tests_detected_percent": 50.0,
+          "missed_failures": 1,
+          "order": ["test_a_smoke", "test_c_billing", "test_e_fast_unrelated"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 79.7872340425532,
+          "time_to_first_failure_ms": 12,
+          "total_test_execution_ms": 57
+        },
+        "dependency_only": {
+          "critical_module_coverage_percent": 100.0,
+          "failing_tests_detected_percent": 50.0,
+          "missed_failures": 1,
+          "order": ["test_a_smoke", "test_c_billing", "test_e_fast_unrelated"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 79.7872340425532,
+          "time_to_first_failure_ms": 12,
+          "total_test_execution_ms": 57
+        },
+        "failure_frequency": {
+          "critical_module_coverage_percent": 100.0,
+          "failing_tests_detected_percent": 50.0,
+          "missed_failures": 1,
+          "order": ["test_a_smoke", "test_c_billing", "test_e_fast_unrelated"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 79.7872340425532,
+          "time_to_first_failure_ms": 12,
+          "total_test_execution_ms": 57
+        },
+        "random_00": {
+          "critical_module_coverage_percent": 100.0,
+          "failing_tests_detected_percent": 50.0,
+          "missed_failures": 1,
+          "order": ["test_a_smoke", "test_e_fast_unrelated", "test_c_billing"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 79.7872340425532,
+          "time_to_first_failure_ms": 12,
+          "total_test_execution_ms": 57
+        },
+        "random_01": {
+          "critical_module_coverage_percent": 100.0,
+          "failing_tests_detected_percent": 50.0,
+          "missed_failures": 1,
+          "order": ["test_a_smoke", "test_c_billing", "test_e_fast_unrelated"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 79.7872340425532,
+          "time_to_first_failure_ms": 12,
+          "total_test_execution_ms": 57
+        },
+        "random_02": {
+          "critical_module_coverage_percent": 100.0,
+          "failing_tests_detected_percent": 50.0,
+          "missed_failures": 1,
+          "order": ["test_a_smoke", "test_c_billing", "test_e_fast_unrelated"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 79.7872340425532,
+          "time_to_first_failure_ms": 12,
+          "total_test_execution_ms": 57
+        },
+        "random_03": {
+          "critical_module_coverage_percent": 100.0,
+          "failing_tests_detected_percent": 50.0,
+          "missed_failures": 1,
+          "order": ["test_a_smoke", "test_c_billing", "test_e_fast_unrelated"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 79.7872340425532,
+          "time_to_first_failure_ms": 12,
+          "total_test_execution_ms": 57
+        },
+        "random_04": {
+          "critical_module_coverage_percent": 50.0,
+          "failing_tests_detected_percent": 50.0,
+          "missed_failures": 1,
+          "order": ["test_a_smoke", "test_d_ui", "test_e_fast_unrelated"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 76.24113475177305,
+          "time_to_first_failure_ms": 12,
+          "total_test_execution_ms": 67
+        },
+        "random_05": {
+          "critical_module_coverage_percent": 50.0,
+          "failing_tests_detected_percent": 50.0,
+          "missed_failures": 1,
+          "order": ["test_a_smoke", "test_d_ui", "test_e_fast_unrelated"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 76.24113475177305,
+          "time_to_first_failure_ms": 12,
+          "total_test_execution_ms": 67
+        },
+        "random_06": {
+          "critical_module_coverage_percent": 100.0,
+          "failing_tests_detected_percent": 50.0,
+          "missed_failures": 1,
+          "order": ["test_a_smoke", "test_c_billing", "test_e_fast_unrelated"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 79.7872340425532,
+          "time_to_first_failure_ms": 12,
+          "total_test_execution_ms": 57
+        },
+        "random_07": {
+          "critical_module_coverage_percent": 50.0,
+          "failing_tests_detected_percent": 50.0,
+          "missed_failures": 1,
+          "order": ["test_a_smoke", "test_e_fast_unrelated", "test_d_ui"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 76.24113475177305,
+          "time_to_first_failure_ms": 12,
+          "total_test_execution_ms": 67
+        },
+        "random_08": {
+          "critical_module_coverage_percent": 50.0,
+          "failing_tests_detected_percent": 50.0,
+          "missed_failures": 1,
+          "order": ["test_a_smoke", "test_f_inventory"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 75.53191489361703,
+          "time_to_first_failure_ms": 12,
+          "total_test_execution_ms": 69
+        },
+        "random_09": {
+          "critical_module_coverage_percent": 50.0,
+          "failing_tests_detected_percent": 50.0,
+          "missed_failures": 1,
+          "order": ["test_a_smoke", "test_f_inventory"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 75.53191489361703,
+          "time_to_first_failure_ms": 12,
+          "total_test_execution_ms": 69
+        },
+        "random_10": {
+          "critical_module_coverage_percent": 100.0,
+          "failing_tests_detected_percent": 50.0,
+          "missed_failures": 1,
+          "order": ["test_a_smoke", "test_c_billing", "test_e_fast_unrelated"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 79.7872340425532,
+          "time_to_first_failure_ms": 12,
+          "total_test_execution_ms": 57
+        },
+        "random_11": {
+          "critical_module_coverage_percent": 100.0,
+          "failing_tests_detected_percent": 50.0,
+          "missed_failures": 1,
+          "order": ["test_a_smoke", "test_c_billing", "test_e_fast_unrelated"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 79.7872340425532,
+          "time_to_first_failure_ms": 12,
+          "total_test_execution_ms": 57
+        },
+        "random_12": {
+          "critical_module_coverage_percent": 50.0,
+          "failing_tests_detected_percent": 50.0,
+          "missed_failures": 1,
+          "order": ["test_a_smoke", "test_f_inventory"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 75.53191489361703,
+          "time_to_first_failure_ms": 12,
+          "total_test_execution_ms": 69
+        },
+        "random_13": {
+          "critical_module_coverage_percent": 50.0,
+          "failing_tests_detected_percent": 50.0,
+          "missed_failures": 1,
+          "order": ["test_a_smoke", "test_d_ui", "test_e_fast_unrelated"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 76.24113475177305,
+          "time_to_first_failure_ms": 12,
+          "total_test_execution_ms": 67
+        },
+        "random_14": {
+          "critical_module_coverage_percent": 50.0,
+          "failing_tests_detected_percent": 50.0,
+          "missed_failures": 1,
+          "order": ["test_a_smoke", "test_f_inventory"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 75.53191489361703,
+          "time_to_first_failure_ms": 12,
+          "total_test_execution_ms": 69
+        },
+        "random_15": {
+          "critical_module_coverage_percent": 50.0,
+          "failing_tests_detected_percent": 50.0,
+          "missed_failures": 1,
+          "order": ["test_a_smoke", "test_f_inventory"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 75.53191489361703,
+          "time_to_first_failure_ms": 12,
+          "total_test_execution_ms": 69
+        },
+        "random_16": {
+          "critical_module_coverage_percent": 50.0,
+          "failing_tests_detected_percent": 50.0,
+          "missed_failures": 1,
+          "order": ["test_a_smoke", "test_f_inventory"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 75.53191489361703,
+          "time_to_first_failure_ms": 12,
+          "total_test_execution_ms": 69
+        },
+        "random_17": {
+          "critical_module_coverage_percent": 50.0,
+          "failing_tests_detected_percent": 50.0,
+          "missed_failures": 1,
+          "order": ["test_a_smoke", "test_f_inventory"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 75.53191489361703,
+          "time_to_first_failure_ms": 12,
+          "total_test_execution_ms": 69
+        },
+        "random_18": {
+          "critical_module_coverage_percent": 100.0,
+          "failing_tests_detected_percent": 50.0,
+          "missed_failures": 1,
+          "order": ["test_a_smoke", "test_c_billing", "test_e_fast_unrelated"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 79.7872340425532,
+          "time_to_first_failure_ms": 12,
+          "total_test_execution_ms": 57
+        },
+        "random_19": {
+          "critical_module_coverage_percent": 50.0,
+          "failing_tests_detected_percent": 50.0,
+          "missed_failures": 1,
+          "order": ["test_a_smoke", "test_d_ui", "test_e_fast_unrelated"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 76.24113475177305,
+          "time_to_first_failure_ms": 12,
+          "total_test_execution_ms": 67
+        },
+        "shortest": {
+          "critical_module_coverage_percent": 100.0,
+          "failing_tests_detected_percent": 50.0,
+          "missed_failures": 1,
+          "order": ["test_a_smoke", "test_e_fast_unrelated", "test_c_billing"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 79.7872340425532,
+          "time_to_first_failure_ms": 12,
+          "total_test_execution_ms": 57
+        }
+      }
+    },
+    {
+      "changed": ["billing", "ui"],
+      "critical_modules": ["app.billing", "app.core"],
+      "observed_coverage": {
+        "test_a_smoke": ["app.core"],
+        "test_b_slow": ["app.core"],
+        "test_c_billing": ["app.billing"],
+        "test_d_ui": ["app.ui"],
+        "test_e_fast_unrelated": ["app.logging_helper"],
+        "test_f_inventory": ["app.inventory"]
+      },
+      "outcomes": {
+        "test_a_smoke": ["passed", 11],
+        "test_b_slow": ["passed", 122],
+        "test_c_billing": ["failed", 38],
+        "test_d_ui": ["failed", 48],
+        "test_e_fast_unrelated": ["passed", 10],
+        "test_f_inventory": ["passed", 57]
+      },
+      "prior_coverage": {
+        "test_a_smoke": ["app.core"],
+        "test_b_slow": ["app.core"],
+        "test_c_billing": ["app.billing"],
+        "test_d_ui": ["app.ui"],
+        "test_e_fast_unrelated": ["app.logging_helper"],
+        "test_f_inventory": ["app.inventory"]
+      },
+      "prior_outcomes": {
+        "test_a_smoke": ["passed", 11],
+        "test_b_slow": ["passed", 121],
+        "test_c_billing": ["passed", 37],
+        "test_d_ui": ["passed", 46],
+        "test_e_fast_unrelated": ["passed", 10],
+        "test_f_inventory": ["passed", 56]
+      },
+      "results": {
+        "all": {
+          "critical_module_coverage_percent": 100.0,
+          "failing_tests_detected_percent": 100.0,
+          "missed_failures": 0,
+          "order": [
+            "test_a_smoke",
+            "test_b_slow",
+            "test_c_billing",
+            "test_d_ui",
+            "test_e_fast_unrelated",
+            "test_f_inventory"
+          ],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 0.0,
+          "time_to_first_failure_ms": 171,
+          "total_test_execution_ms": 286
+        },
+        "budget_optimizer": {
+          "critical_module_coverage_percent": 100.0,
+          "failing_tests_detected_percent": 50.0,
+          "missed_failures": 1,
+          "order": ["test_a_smoke", "test_c_billing", "test_e_fast_unrelated"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 79.37062937062937,
+          "time_to_first_failure_ms": 49,
+          "total_test_execution_ms": 59
+        },
+        "dependency_only": {
+          "critical_module_coverage_percent": 100.0,
+          "failing_tests_detected_percent": 50.0,
+          "missed_failures": 1,
+          "order": ["test_a_smoke", "test_c_billing", "test_e_fast_unrelated"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 79.37062937062937,
+          "time_to_first_failure_ms": 49,
+          "total_test_execution_ms": 59
+        },
+        "failure_frequency": {
+          "critical_module_coverage_percent": 100.0,
+          "failing_tests_detected_percent": 50.0,
+          "missed_failures": 1,
+          "order": ["test_a_smoke", "test_c_billing", "test_e_fast_unrelated"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 79.37062937062937,
+          "time_to_first_failure_ms": 49,
+          "total_test_execution_ms": 59
+        },
+        "random_00": {
+          "critical_module_coverage_percent": 100.0,
+          "failing_tests_detected_percent": 50.0,
+          "missed_failures": 1,
+          "order": ["test_a_smoke", "test_e_fast_unrelated", "test_c_billing"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 79.37062937062937,
+          "time_to_first_failure_ms": 59,
+          "total_test_execution_ms": 59
+        },
+        "random_01": {
+          "critical_module_coverage_percent": 100.0,
+          "failing_tests_detected_percent": 50.0,
+          "missed_failures": 1,
+          "order": ["test_a_smoke", "test_c_billing", "test_e_fast_unrelated"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 79.37062937062937,
+          "time_to_first_failure_ms": 49,
+          "total_test_execution_ms": 59
+        },
+        "random_02": {
+          "critical_module_coverage_percent": 100.0,
+          "failing_tests_detected_percent": 50.0,
+          "missed_failures": 1,
+          "order": ["test_a_smoke", "test_c_billing", "test_e_fast_unrelated"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 79.37062937062937,
+          "time_to_first_failure_ms": 49,
+          "total_test_execution_ms": 59
+        },
+        "random_03": {
+          "critical_module_coverage_percent": 100.0,
+          "failing_tests_detected_percent": 50.0,
+          "missed_failures": 1,
+          "order": ["test_a_smoke", "test_c_billing", "test_e_fast_unrelated"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 79.37062937062937,
+          "time_to_first_failure_ms": 49,
+          "total_test_execution_ms": 59
+        },
+        "random_04": {
+          "critical_module_coverage_percent": 50.0,
+          "failing_tests_detected_percent": 50.0,
+          "missed_failures": 1,
+          "order": ["test_a_smoke", "test_d_ui", "test_e_fast_unrelated"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 75.87412587412588,
+          "time_to_first_failure_ms": 59,
+          "total_test_execution_ms": 69
+        },
+        "random_05": {
+          "critical_module_coverage_percent": 50.0,
+          "failing_tests_detected_percent": 50.0,
+          "missed_failures": 1,
+          "order": ["test_a_smoke", "test_d_ui", "test_e_fast_unrelated"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 75.87412587412588,
+          "time_to_first_failure_ms": 59,
+          "total_test_execution_ms": 69
+        },
+        "random_06": {
+          "critical_module_coverage_percent": 100.0,
+          "failing_tests_detected_percent": 50.0,
+          "missed_failures": 1,
+          "order": ["test_a_smoke", "test_c_billing", "test_e_fast_unrelated"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 79.37062937062937,
+          "time_to_first_failure_ms": 49,
+          "total_test_execution_ms": 59
+        },
+        "random_07": {
+          "critical_module_coverage_percent": 50.0,
+          "failing_tests_detected_percent": 50.0,
+          "missed_failures": 1,
+          "order": ["test_a_smoke", "test_e_fast_unrelated", "test_d_ui"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 75.87412587412588,
+          "time_to_first_failure_ms": 69,
+          "total_test_execution_ms": 69
+        },
+        "random_08": {
+          "critical_module_coverage_percent": 50.0,
+          "failing_tests_detected_percent": 0.0,
+          "missed_failures": 2,
+          "order": ["test_a_smoke", "test_f_inventory"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 76.22377622377623,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 68
+        },
+        "random_09": {
+          "critical_module_coverage_percent": 50.0,
+          "failing_tests_detected_percent": 0.0,
+          "missed_failures": 2,
+          "order": ["test_a_smoke", "test_f_inventory"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 76.22377622377623,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 68
+        },
+        "random_10": {
+          "critical_module_coverage_percent": 100.0,
+          "failing_tests_detected_percent": 50.0,
+          "missed_failures": 1,
+          "order": ["test_a_smoke", "test_c_billing", "test_e_fast_unrelated"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 79.37062937062937,
+          "time_to_first_failure_ms": 49,
+          "total_test_execution_ms": 59
+        },
+        "random_11": {
+          "critical_module_coverage_percent": 100.0,
+          "failing_tests_detected_percent": 50.0,
+          "missed_failures": 1,
+          "order": ["test_a_smoke", "test_c_billing", "test_e_fast_unrelated"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 79.37062937062937,
+          "time_to_first_failure_ms": 49,
+          "total_test_execution_ms": 59
+        },
+        "random_12": {
+          "critical_module_coverage_percent": 50.0,
+          "failing_tests_detected_percent": 0.0,
+          "missed_failures": 2,
+          "order": ["test_a_smoke", "test_f_inventory"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 76.22377622377623,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 68
+        },
+        "random_13": {
+          "critical_module_coverage_percent": 50.0,
+          "failing_tests_detected_percent": 50.0,
+          "missed_failures": 1,
+          "order": ["test_a_smoke", "test_d_ui", "test_e_fast_unrelated"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 75.87412587412588,
+          "time_to_first_failure_ms": 59,
+          "total_test_execution_ms": 69
+        },
+        "random_14": {
+          "critical_module_coverage_percent": 50.0,
+          "failing_tests_detected_percent": 0.0,
+          "missed_failures": 2,
+          "order": ["test_a_smoke", "test_f_inventory"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 76.22377622377623,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 68
+        },
+        "random_15": {
+          "critical_module_coverage_percent": 50.0,
+          "failing_tests_detected_percent": 0.0,
+          "missed_failures": 2,
+          "order": ["test_a_smoke", "test_f_inventory"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 76.22377622377623,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 68
+        },
+        "random_16": {
+          "critical_module_coverage_percent": 50.0,
+          "failing_tests_detected_percent": 0.0,
+          "missed_failures": 2,
+          "order": ["test_a_smoke", "test_f_inventory"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 76.22377622377623,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 68
+        },
+        "random_17": {
+          "critical_module_coverage_percent": 50.0,
+          "failing_tests_detected_percent": 0.0,
+          "missed_failures": 2,
+          "order": ["test_a_smoke", "test_f_inventory"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 76.22377622377623,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 68
+        },
+        "random_18": {
+          "critical_module_coverage_percent": 100.0,
+          "failing_tests_detected_percent": 50.0,
+          "missed_failures": 1,
+          "order": ["test_a_smoke", "test_c_billing", "test_e_fast_unrelated"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 79.37062937062937,
+          "time_to_first_failure_ms": 49,
+          "total_test_execution_ms": 59
+        },
+        "random_19": {
+          "critical_module_coverage_percent": 50.0,
+          "failing_tests_detected_percent": 50.0,
+          "missed_failures": 1,
+          "order": ["test_a_smoke", "test_d_ui", "test_e_fast_unrelated"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 75.87412587412588,
+          "time_to_first_failure_ms": 59,
+          "total_test_execution_ms": 69
+        },
+        "shortest": {
+          "critical_module_coverage_percent": 100.0,
+          "failing_tests_detected_percent": 50.0,
+          "missed_failures": 1,
+          "order": ["test_a_smoke", "test_e_fast_unrelated", "test_c_billing"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 79.37062937062937,
+          "time_to_first_failure_ms": 59,
+          "total_test_execution_ms": 59
+        }
+      }
+    },
+    {
+      "changed": ["inventory"],
+      "critical_modules": ["app.billing", "app.core"],
+      "observed_coverage": {
+        "test_a_smoke": ["app.core"],
+        "test_b_slow": ["app.core"],
+        "test_c_billing": ["app.billing"],
+        "test_d_ui": ["app.ui"],
+        "test_e_fast_unrelated": ["app.logging_helper"],
+        "test_f_inventory": ["app.inventory"]
+      },
+      "outcomes": {
+        "test_a_smoke": ["passed", 12],
+        "test_b_slow": ["passed", 122],
+        "test_c_billing": ["passed", 37],
+        "test_d_ui": ["passed", 56],
+        "test_e_fast_unrelated": ["passed", 9],
+        "test_f_inventory": ["failed", 57]
+      },
+      "prior_coverage": {
+        "test_a_smoke": ["app.core"],
+        "test_b_slow": ["app.core"],
+        "test_c_billing": ["app.billing"],
+        "test_d_ui": ["app.ui"],
+        "test_e_fast_unrelated": ["app.logging_helper"],
+        "test_f_inventory": ["app.inventory"]
+      },
+      "prior_outcomes": {
+        "test_a_smoke": ["passed", 11],
+        "test_b_slow": ["passed", 121],
+        "test_c_billing": ["passed", 37],
+        "test_d_ui": ["passed", 46],
+        "test_e_fast_unrelated": ["passed", 10],
+        "test_f_inventory": ["passed", 56]
+      },
+      "results": {
+        "all": {
+          "critical_module_coverage_percent": 100.0,
+          "failing_tests_detected_percent": 100.0,
+          "missed_failures": 0,
+          "order": [
+            "test_a_smoke",
+            "test_b_slow",
+            "test_c_billing",
+            "test_d_ui",
+            "test_e_fast_unrelated",
+            "test_f_inventory"
+          ],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 0.0,
+          "time_to_first_failure_ms": 293,
+          "total_test_execution_ms": 293
+        },
+        "budget_optimizer": {
+          "critical_module_coverage_percent": 100.0,
+          "failing_tests_detected_percent": 0.0,
+          "missed_failures": 1,
+          "order": ["test_a_smoke", "test_c_billing", "test_e_fast_unrelated"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 80.20477815699658,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 58
+        },
+        "dependency_only": {
+          "critical_module_coverage_percent": 50.0,
+          "failing_tests_detected_percent": 100.0,
+          "missed_failures": 0,
+          "order": ["test_a_smoke", "test_f_inventory"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 76.45051194539249,
+          "time_to_first_failure_ms": 69,
+          "total_test_execution_ms": 69
+        },
+        "failure_frequency": {
+          "critical_module_coverage_percent": 100.0,
+          "failing_tests_detected_percent": 0.0,
+          "missed_failures": 1,
+          "order": ["test_a_smoke", "test_c_billing", "test_e_fast_unrelated"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 80.20477815699658,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 58
+        },
+        "random_00": {
+          "critical_module_coverage_percent": 100.0,
+          "failing_tests_detected_percent": 0.0,
+          "missed_failures": 1,
+          "order": ["test_a_smoke", "test_e_fast_unrelated", "test_c_billing"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 80.20477815699658,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 58
+        },
+        "random_01": {
+          "critical_module_coverage_percent": 100.0,
+          "failing_tests_detected_percent": 0.0,
+          "missed_failures": 1,
+          "order": ["test_a_smoke", "test_c_billing", "test_e_fast_unrelated"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 80.20477815699658,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 58
+        },
+        "random_02": {
+          "critical_module_coverage_percent": 100.0,
+          "failing_tests_detected_percent": 0.0,
+          "missed_failures": 1,
+          "order": ["test_a_smoke", "test_c_billing", "test_e_fast_unrelated"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 80.20477815699658,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 58
+        },
+        "random_03": {
+          "critical_module_coverage_percent": 100.0,
+          "failing_tests_detected_percent": 0.0,
+          "missed_failures": 1,
+          "order": ["test_a_smoke", "test_c_billing", "test_e_fast_unrelated"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 80.20477815699658,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 58
+        },
+        "random_04": {
+          "critical_module_coverage_percent": 50.0,
+          "failing_tests_detected_percent": 0.0,
+          "missed_failures": 1,
+          "order": ["test_a_smoke", "test_d_ui", "test_e_fast_unrelated"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 73.72013651877133,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 77
+        },
+        "random_05": {
+          "critical_module_coverage_percent": 50.0,
+          "failing_tests_detected_percent": 0.0,
+          "missed_failures": 1,
+          "order": ["test_a_smoke", "test_d_ui", "test_e_fast_unrelated"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 73.72013651877133,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 77
+        },
+        "random_06": {
+          "critical_module_coverage_percent": 100.0,
+          "failing_tests_detected_percent": 0.0,
+          "missed_failures": 1,
+          "order": ["test_a_smoke", "test_c_billing", "test_e_fast_unrelated"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 80.20477815699658,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 58
+        },
+        "random_07": {
+          "critical_module_coverage_percent": 50.0,
+          "failing_tests_detected_percent": 0.0,
+          "missed_failures": 1,
+          "order": ["test_a_smoke", "test_e_fast_unrelated", "test_d_ui"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 73.72013651877133,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 77
+        },
+        "random_08": {
+          "critical_module_coverage_percent": 50.0,
+          "failing_tests_detected_percent": 100.0,
+          "missed_failures": 0,
+          "order": ["test_a_smoke", "test_f_inventory"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 76.45051194539249,
+          "time_to_first_failure_ms": 69,
+          "total_test_execution_ms": 69
+        },
+        "random_09": {
+          "critical_module_coverage_percent": 50.0,
+          "failing_tests_detected_percent": 100.0,
+          "missed_failures": 0,
+          "order": ["test_a_smoke", "test_f_inventory"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 76.45051194539249,
+          "time_to_first_failure_ms": 69,
+          "total_test_execution_ms": 69
+        },
+        "random_10": {
+          "critical_module_coverage_percent": 100.0,
+          "failing_tests_detected_percent": 0.0,
+          "missed_failures": 1,
+          "order": ["test_a_smoke", "test_c_billing", "test_e_fast_unrelated"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 80.20477815699658,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 58
+        },
+        "random_11": {
+          "critical_module_coverage_percent": 100.0,
+          "failing_tests_detected_percent": 0.0,
+          "missed_failures": 1,
+          "order": ["test_a_smoke", "test_c_billing", "test_e_fast_unrelated"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 80.20477815699658,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 58
+        },
+        "random_12": {
+          "critical_module_coverage_percent": 50.0,
+          "failing_tests_detected_percent": 100.0,
+          "missed_failures": 0,
+          "order": ["test_a_smoke", "test_f_inventory"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 76.45051194539249,
+          "time_to_first_failure_ms": 69,
+          "total_test_execution_ms": 69
+        },
+        "random_13": {
+          "critical_module_coverage_percent": 50.0,
+          "failing_tests_detected_percent": 0.0,
+          "missed_failures": 1,
+          "order": ["test_a_smoke", "test_d_ui", "test_e_fast_unrelated"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 73.72013651877133,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 77
+        },
+        "random_14": {
+          "critical_module_coverage_percent": 50.0,
+          "failing_tests_detected_percent": 100.0,
+          "missed_failures": 0,
+          "order": ["test_a_smoke", "test_f_inventory"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 76.45051194539249,
+          "time_to_first_failure_ms": 69,
+          "total_test_execution_ms": 69
+        },
+        "random_15": {
+          "critical_module_coverage_percent": 50.0,
+          "failing_tests_detected_percent": 100.0,
+          "missed_failures": 0,
+          "order": ["test_a_smoke", "test_f_inventory"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 76.45051194539249,
+          "time_to_first_failure_ms": 69,
+          "total_test_execution_ms": 69
+        },
+        "random_16": {
+          "critical_module_coverage_percent": 50.0,
+          "failing_tests_detected_percent": 100.0,
+          "missed_failures": 0,
+          "order": ["test_a_smoke", "test_f_inventory"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 76.45051194539249,
+          "time_to_first_failure_ms": 69,
+          "total_test_execution_ms": 69
+        },
+        "random_17": {
+          "critical_module_coverage_percent": 50.0,
+          "failing_tests_detected_percent": 100.0,
+          "missed_failures": 0,
+          "order": ["test_a_smoke", "test_f_inventory"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 76.45051194539249,
+          "time_to_first_failure_ms": 69,
+          "total_test_execution_ms": 69
+        },
+        "random_18": {
+          "critical_module_coverage_percent": 100.0,
+          "failing_tests_detected_percent": 0.0,
+          "missed_failures": 1,
+          "order": ["test_a_smoke", "test_c_billing", "test_e_fast_unrelated"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 80.20477815699658,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 58
+        },
+        "random_19": {
+          "critical_module_coverage_percent": 50.0,
+          "failing_tests_detected_percent": 0.0,
+          "missed_failures": 1,
+          "order": ["test_a_smoke", "test_d_ui", "test_e_fast_unrelated"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 73.72013651877133,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 77
+        },
+        "shortest": {
+          "critical_module_coverage_percent": 100.0,
+          "failing_tests_detected_percent": 0.0,
+          "missed_failures": 1,
+          "order": ["test_a_smoke", "test_e_fast_unrelated", "test_c_billing"],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 80.20477815699658,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 58
+        }
+      }
+    }
+  ],
+  "historical_replay": [
+    {
+      "known_candidates": 0,
+      "outcomes": {
+        "testing/test_database_integration.py::test_migrations_round_trip": [
+          "passed",
+          7476
+        ],
+        "testing/test_database_integration.py::test_prediction_provenance_outputs_and_audit": [
+          "passed",
+          291
+        ],
+        "testing/test_database_integration.py::test_repository_graph_and_ci_reject_mismatched_references": [
+          "passed",
+          404
+        ],
+        "testing/test_database_integration.py::test_rls_denies_cross_tenant_reads_writes_and_context_leaks": [
+          "passed",
+          390
+        ],
+        "testing/test_database_integration.py::test_viewer_can_read_but_cannot_write": [
+          "passed",
+          92
+        ]
+      },
+      "results": {
+        "all": {
+          "critical_module_coverage_percent": null,
+          "failing_tests_detected_percent": null,
+          "missed_failures": 0,
+          "order": [
+            "testing/test_database_integration.py::test_migrations_round_trip",
+            "testing/test_database_integration.py::test_prediction_provenance_outputs_and_audit",
+            "testing/test_database_integration.py::test_repository_graph_and_ci_reject_mismatched_references",
+            "testing/test_database_integration.py::test_rls_denies_cross_tenant_reads_writes_and_context_leaks",
+            "testing/test_database_integration.py::test_viewer_can_read_but_cannot_write"
+          ],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 0.0,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 8653
+        },
+        "budget_optimizer": {
+          "critical_module_coverage_percent": null,
+          "failing_tests_detected_percent": null,
+          "missed_failures": 0,
+          "order": [],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 100.0,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 0
+        },
+        "dependency_only": {
+          "critical_module_coverage_percent": null,
+          "failing_tests_detected_percent": null,
+          "missed_failures": 0,
+          "order": [],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 100.0,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 0
+        },
+        "failure_frequency": {
+          "critical_module_coverage_percent": null,
+          "failing_tests_detected_percent": null,
+          "missed_failures": 0,
+          "order": [],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 100.0,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 0
+        },
+        "random_00": {
+          "critical_module_coverage_percent": null,
+          "failing_tests_detected_percent": null,
+          "missed_failures": 0,
+          "order": [],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 100.0,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 0
+        },
+        "random_01": {
+          "critical_module_coverage_percent": null,
+          "failing_tests_detected_percent": null,
+          "missed_failures": 0,
+          "order": [],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 100.0,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 0
+        },
+        "random_02": {
+          "critical_module_coverage_percent": null,
+          "failing_tests_detected_percent": null,
+          "missed_failures": 0,
+          "order": [],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 100.0,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 0
+        },
+        "random_03": {
+          "critical_module_coverage_percent": null,
+          "failing_tests_detected_percent": null,
+          "missed_failures": 0,
+          "order": [],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 100.0,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 0
+        },
+        "random_04": {
+          "critical_module_coverage_percent": null,
+          "failing_tests_detected_percent": null,
+          "missed_failures": 0,
+          "order": [],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 100.0,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 0
+        },
+        "random_05": {
+          "critical_module_coverage_percent": null,
+          "failing_tests_detected_percent": null,
+          "missed_failures": 0,
+          "order": [],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 100.0,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 0
+        },
+        "random_06": {
+          "critical_module_coverage_percent": null,
+          "failing_tests_detected_percent": null,
+          "missed_failures": 0,
+          "order": [],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 100.0,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 0
+        },
+        "random_07": {
+          "critical_module_coverage_percent": null,
+          "failing_tests_detected_percent": null,
+          "missed_failures": 0,
+          "order": [],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 100.0,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 0
+        },
+        "random_08": {
+          "critical_module_coverage_percent": null,
+          "failing_tests_detected_percent": null,
+          "missed_failures": 0,
+          "order": [],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 100.0,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 0
+        },
+        "random_09": {
+          "critical_module_coverage_percent": null,
+          "failing_tests_detected_percent": null,
+          "missed_failures": 0,
+          "order": [],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 100.0,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 0
+        },
+        "random_10": {
+          "critical_module_coverage_percent": null,
+          "failing_tests_detected_percent": null,
+          "missed_failures": 0,
+          "order": [],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 100.0,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 0
+        },
+        "random_11": {
+          "critical_module_coverage_percent": null,
+          "failing_tests_detected_percent": null,
+          "missed_failures": 0,
+          "order": [],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 100.0,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 0
+        },
+        "random_12": {
+          "critical_module_coverage_percent": null,
+          "failing_tests_detected_percent": null,
+          "missed_failures": 0,
+          "order": [],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 100.0,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 0
+        },
+        "random_13": {
+          "critical_module_coverage_percent": null,
+          "failing_tests_detected_percent": null,
+          "missed_failures": 0,
+          "order": [],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 100.0,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 0
+        },
+        "random_14": {
+          "critical_module_coverage_percent": null,
+          "failing_tests_detected_percent": null,
+          "missed_failures": 0,
+          "order": [],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 100.0,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 0
+        },
+        "random_15": {
+          "critical_module_coverage_percent": null,
+          "failing_tests_detected_percent": null,
+          "missed_failures": 0,
+          "order": [],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 100.0,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 0
+        },
+        "random_16": {
+          "critical_module_coverage_percent": null,
+          "failing_tests_detected_percent": null,
+          "missed_failures": 0,
+          "order": [],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 100.0,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 0
+        },
+        "random_17": {
+          "critical_module_coverage_percent": null,
+          "failing_tests_detected_percent": null,
+          "missed_failures": 0,
+          "order": [],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 100.0,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 0
+        },
+        "random_18": {
+          "critical_module_coverage_percent": null,
+          "failing_tests_detected_percent": null,
+          "missed_failures": 0,
+          "order": [],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 100.0,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 0
+        },
+        "random_19": {
+          "critical_module_coverage_percent": null,
+          "failing_tests_detected_percent": null,
+          "missed_failures": 0,
+          "order": [],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 100.0,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 0
+        },
+        "shortest": {
+          "critical_module_coverage_percent": null,
+          "failing_tests_detected_percent": null,
+          "missed_failures": 0,
+          "order": [],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 100.0,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 0
+        }
+      },
+      "run": "894d2bced68f4f939aa46977c72faf71"
+    },
+    {
+      "known_candidates": 5,
+      "outcomes": {
+        "testing/test_database_integration.py::test_migrations_round_trip": [
+          "passed",
+          5572
+        ],
+        "testing/test_database_integration.py::test_prediction_provenance_outputs_and_audit": [
+          "passed",
+          288
+        ],
+        "testing/test_database_integration.py::test_repository_graph_and_ci_reject_mismatched_references": [
+          "passed",
+          413
+        ],
+        "testing/test_database_integration.py::test_rls_denies_cross_tenant_reads_writes_and_context_leaks": [
+          "passed",
+          269
+        ],
+        "testing/test_database_integration.py::test_viewer_can_read_but_cannot_write": [
+          "passed",
+          106
+        ]
+      },
+      "results": {
+        "all": {
+          "critical_module_coverage_percent": null,
+          "failing_tests_detected_percent": null,
+          "missed_failures": 0,
+          "order": [
+            "testing/test_database_integration.py::test_migrations_round_trip",
+            "testing/test_database_integration.py::test_prediction_provenance_outputs_and_audit",
+            "testing/test_database_integration.py::test_repository_graph_and_ci_reject_mismatched_references",
+            "testing/test_database_integration.py::test_rls_denies_cross_tenant_reads_writes_and_context_leaks",
+            "testing/test_database_integration.py::test_viewer_can_read_but_cannot_write"
+          ],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 0.0,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 6648
+        },
+        "budget_optimizer": {
+          "critical_module_coverage_percent": null,
+          "failing_tests_detected_percent": null,
+          "missed_failures": 0,
+          "order": [
+            "testing/test_database_integration.py::test_migrations_round_trip",
+            "testing/test_database_integration.py::test_prediction_provenance_outputs_and_audit",
+            "testing/test_database_integration.py::test_repository_graph_and_ci_reject_mismatched_references"
+          ],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 5.640794223826715,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 6273
+        },
+        "dependency_only": {
+          "critical_module_coverage_percent": null,
+          "failing_tests_detected_percent": null,
+          "missed_failures": 0,
+          "order": [
+            "testing/test_database_integration.py::test_migrations_round_trip",
+            "testing/test_database_integration.py::test_prediction_provenance_outputs_and_audit",
+            "testing/test_database_integration.py::test_repository_graph_and_ci_reject_mismatched_references"
+          ],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 5.640794223826715,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 6273
+        },
+        "failure_frequency": {
+          "critical_module_coverage_percent": null,
+          "failing_tests_detected_percent": null,
+          "missed_failures": 0,
+          "order": [
+            "testing/test_database_integration.py::test_migrations_round_trip",
+            "testing/test_database_integration.py::test_prediction_provenance_outputs_and_audit",
+            "testing/test_database_integration.py::test_repository_graph_and_ci_reject_mismatched_references"
+          ],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 5.640794223826715,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 6273
+        },
+        "random_00": {
+          "critical_module_coverage_percent": null,
+          "failing_tests_detected_percent": null,
+          "missed_failures": 0,
+          "order": [
+            "testing/test_database_integration.py::test_repository_graph_and_ci_reject_mismatched_references",
+            "testing/test_database_integration.py::test_prediction_provenance_outputs_and_audit",
+            "testing/test_database_integration.py::test_migrations_round_trip"
+          ],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 5.640794223826715,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 6273
+        },
+        "random_01": {
+          "critical_module_coverage_percent": null,
+          "failing_tests_detected_percent": null,
+          "missed_failures": 0,
+          "order": [
+            "testing/test_database_integration.py::test_repository_graph_and_ci_reject_mismatched_references",
+            "testing/test_database_integration.py::test_rls_denies_cross_tenant_reads_writes_and_context_leaks",
+            "testing/test_database_integration.py::test_viewer_can_read_but_cannot_write"
+          ],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 88.1468110709988,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 788
+        },
+        "random_02": {
+          "critical_module_coverage_percent": null,
+          "failing_tests_detected_percent": null,
+          "missed_failures": 0,
+          "order": [
+            "testing/test_database_integration.py::test_repository_graph_and_ci_reject_mismatched_references",
+            "testing/test_database_integration.py::test_prediction_provenance_outputs_and_audit",
+            "testing/test_database_integration.py::test_rls_denies_cross_tenant_reads_writes_and_context_leaks"
+          ],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 85.40914560770156,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 970
+        },
+        "random_03": {
+          "critical_module_coverage_percent": null,
+          "failing_tests_detected_percent": null,
+          "missed_failures": 0,
+          "order": [
+            "testing/test_database_integration.py::test_migrations_round_trip",
+            "testing/test_database_integration.py::test_repository_graph_and_ci_reject_mismatched_references",
+            "testing/test_database_integration.py::test_rls_denies_cross_tenant_reads_writes_and_context_leaks"
+          ],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 5.926594464500602,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 6254
+        },
+        "random_04": {
+          "critical_module_coverage_percent": null,
+          "failing_tests_detected_percent": null,
+          "missed_failures": 0,
+          "order": [
+            "testing/test_database_integration.py::test_rls_denies_cross_tenant_reads_writes_and_context_leaks",
+            "testing/test_database_integration.py::test_viewer_can_read_but_cannot_write",
+            "testing/test_database_integration.py::test_migrations_round_trip"
+          ],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 10.544524669073406,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 5947
+        },
+        "random_05": {
+          "critical_module_coverage_percent": null,
+          "failing_tests_detected_percent": null,
+          "missed_failures": 0,
+          "order": [
+            "testing/test_database_integration.py::test_migrations_round_trip",
+            "testing/test_database_integration.py::test_prediction_provenance_outputs_and_audit",
+            "testing/test_database_integration.py::test_rls_denies_cross_tenant_reads_writes_and_context_leaks"
+          ],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 7.806859205776173,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 6129
+        },
+        "random_06": {
+          "critical_module_coverage_percent": null,
+          "failing_tests_detected_percent": null,
+          "missed_failures": 0,
+          "order": [
+            "testing/test_database_integration.py::test_rls_denies_cross_tenant_reads_writes_and_context_leaks",
+            "testing/test_database_integration.py::test_repository_graph_and_ci_reject_mismatched_references",
+            "testing/test_database_integration.py::test_prediction_provenance_outputs_and_audit"
+          ],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 85.40914560770156,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 970
+        },
+        "random_07": {
+          "critical_module_coverage_percent": null,
+          "failing_tests_detected_percent": null,
+          "missed_failures": 0,
+          "order": [
+            "testing/test_database_integration.py::test_viewer_can_read_but_cannot_write",
+            "testing/test_database_integration.py::test_migrations_round_trip",
+            "testing/test_database_integration.py::test_rls_denies_cross_tenant_reads_writes_and_context_leaks"
+          ],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 10.544524669073406,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 5947
+        },
+        "random_08": {
+          "critical_module_coverage_percent": null,
+          "failing_tests_detected_percent": null,
+          "missed_failures": 0,
+          "order": [
+            "testing/test_database_integration.py::test_rls_denies_cross_tenant_reads_writes_and_context_leaks",
+            "testing/test_database_integration.py::test_migrations_round_trip",
+            "testing/test_database_integration.py::test_viewer_can_read_but_cannot_write"
+          ],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 10.544524669073406,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 5947
+        },
+        "random_09": {
+          "critical_module_coverage_percent": null,
+          "failing_tests_detected_percent": null,
+          "missed_failures": 0,
+          "order": [
+            "testing/test_database_integration.py::test_viewer_can_read_but_cannot_write",
+            "testing/test_database_integration.py::test_migrations_round_trip",
+            "testing/test_database_integration.py::test_prediction_provenance_outputs_and_audit"
+          ],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 10.25872442839952,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 5966
+        },
+        "random_10": {
+          "critical_module_coverage_percent": null,
+          "failing_tests_detected_percent": null,
+          "missed_failures": 0,
+          "order": [
+            "testing/test_database_integration.py::test_rls_denies_cross_tenant_reads_writes_and_context_leaks",
+            "testing/test_database_integration.py::test_repository_graph_and_ci_reject_mismatched_references",
+            "testing/test_database_integration.py::test_prediction_provenance_outputs_and_audit"
+          ],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 85.40914560770156,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 970
+        },
+        "random_11": {
+          "critical_module_coverage_percent": null,
+          "failing_tests_detected_percent": null,
+          "missed_failures": 0,
+          "order": [
+            "testing/test_database_integration.py::test_repository_graph_and_ci_reject_mismatched_references",
+            "testing/test_database_integration.py::test_migrations_round_trip",
+            "testing/test_database_integration.py::test_prediction_provenance_outputs_and_audit"
+          ],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 5.640794223826715,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 6273
+        },
+        "random_12": {
+          "critical_module_coverage_percent": null,
+          "failing_tests_detected_percent": null,
+          "missed_failures": 0,
+          "order": [
+            "testing/test_database_integration.py::test_migrations_round_trip",
+            "testing/test_database_integration.py::test_prediction_provenance_outputs_and_audit",
+            "testing/test_database_integration.py::test_viewer_can_read_but_cannot_write"
+          ],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 10.25872442839952,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 5966
+        },
+        "random_13": {
+          "critical_module_coverage_percent": null,
+          "failing_tests_detected_percent": null,
+          "missed_failures": 0,
+          "order": [
+            "testing/test_database_integration.py::test_prediction_provenance_outputs_and_audit",
+            "testing/test_database_integration.py::test_migrations_round_trip",
+            "testing/test_database_integration.py::test_rls_denies_cross_tenant_reads_writes_and_context_leaks"
+          ],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 7.806859205776173,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 6129
+        },
+        "random_14": {
+          "critical_module_coverage_percent": null,
+          "failing_tests_detected_percent": null,
+          "missed_failures": 0,
+          "order": [
+            "testing/test_database_integration.py::test_viewer_can_read_but_cannot_write",
+            "testing/test_database_integration.py::test_repository_graph_and_ci_reject_mismatched_references",
+            "testing/test_database_integration.py::test_rls_denies_cross_tenant_reads_writes_and_context_leaks"
+          ],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 88.1468110709988,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 788
+        },
+        "random_15": {
+          "critical_module_coverage_percent": null,
+          "failing_tests_detected_percent": null,
+          "missed_failures": 0,
+          "order": [
+            "testing/test_database_integration.py::test_viewer_can_read_but_cannot_write",
+            "testing/test_database_integration.py::test_rls_denies_cross_tenant_reads_writes_and_context_leaks",
+            "testing/test_database_integration.py::test_repository_graph_and_ci_reject_mismatched_references"
+          ],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 88.1468110709988,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 788
+        },
+        "random_16": {
+          "critical_module_coverage_percent": null,
+          "failing_tests_detected_percent": null,
+          "missed_failures": 0,
+          "order": [
+            "testing/test_database_integration.py::test_migrations_round_trip",
+            "testing/test_database_integration.py::test_viewer_can_read_but_cannot_write",
+            "testing/test_database_integration.py::test_prediction_provenance_outputs_and_audit"
+          ],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 10.25872442839952,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 5966
+        },
+        "random_17": {
+          "critical_module_coverage_percent": null,
+          "failing_tests_detected_percent": null,
+          "missed_failures": 0,
+          "order": [
+            "testing/test_database_integration.py::test_migrations_round_trip",
+            "testing/test_database_integration.py::test_repository_graph_and_ci_reject_mismatched_references",
+            "testing/test_database_integration.py::test_prediction_provenance_outputs_and_audit"
+          ],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 5.640794223826715,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 6273
+        },
+        "random_18": {
+          "critical_module_coverage_percent": null,
+          "failing_tests_detected_percent": null,
+          "missed_failures": 0,
+          "order": [
+            "testing/test_database_integration.py::test_rls_denies_cross_tenant_reads_writes_and_context_leaks",
+            "testing/test_database_integration.py::test_viewer_can_read_but_cannot_write",
+            "testing/test_database_integration.py::test_repository_graph_and_ci_reject_mismatched_references"
+          ],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 88.1468110709988,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 788
+        },
+        "random_19": {
+          "critical_module_coverage_percent": null,
+          "failing_tests_detected_percent": null,
+          "missed_failures": 0,
+          "order": [
+            "testing/test_database_integration.py::test_prediction_provenance_outputs_and_audit",
+            "testing/test_database_integration.py::test_rls_denies_cross_tenant_reads_writes_and_context_leaks",
+            "testing/test_database_integration.py::test_repository_graph_and_ci_reject_mismatched_references"
+          ],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 85.40914560770156,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 970
+        },
+        "shortest": {
+          "critical_module_coverage_percent": null,
+          "failing_tests_detected_percent": null,
+          "missed_failures": 0,
+          "order": [
+            "testing/test_database_integration.py::test_migrations_round_trip",
+            "testing/test_database_integration.py::test_prediction_provenance_outputs_and_audit",
+            "testing/test_database_integration.py::test_repository_graph_and_ci_reject_mismatched_references"
+          ],
+          "selected_without_observed_outcome": [],
+          "test_cost_reduction_percent": 5.640794223826715,
+          "time_to_first_failure_ms": null,
+          "total_test_execution_ms": 6273
+        }
+      },
+      "run": "51c18b59bfd748ca8010c2ca907ed7b5"
+    }
+  ],
+  "model_training": {
+    "historical_failures": 0,
+    "historical_observations": 10,
+    "status": "insufficient_verified_failure_labels"
+  },
+  "replay_budget_ms": 3000,
+  "replay_unknown_duration_ms": 1000
+}

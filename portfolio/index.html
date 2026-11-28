@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#130f22" />
+    <meta
+      name="description"
+      content="See how CodePulse AI traces GitHub changes, explains experimental CI risk, and prioritizes regression tests under a time budget."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="CodePulse AI · Engineering portfolio" />
+    <meta
+      property="og:description"
+      content="A software change analysis and regression test planning project, with real screenshots and measured benchmark results."
+    />
+    <title>CodePulse AI · CI Risk &amp; Regression Test Planning</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="shell bar">
+      <a class="brand" href="#top">CodePulse <span>AI</span></a>
+      <nav aria-label="Portfolio">
+        <a href="#workflow">Workflow</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#evaluation">Results</a>
+      </nav>
+    </header>
+    <main id="main" class="shell">
+      <section class="hero" aria-labelledby="title">
+        <p class="label">Engineering portfolio</p>
+        <h1 id="title">
+          Understand the change.<br /><span>Plan the tests.</span>
+        </h1>
+        <p class="intro">
+          CodePulse AI connects GitHub commits, Python dependency analysis, and
+          CI history. It helps developers decide which regression tests to run
+          within an estimated time budget.
+        </p>
+        <a class="button" href="#screenshots">Explore the workspace</a>
+        <p class="scope">
+          Static showcase with screenshots from the working app.
+        </p>
+      </section>
+      <section id="workflow">
+        <h2>From a commit to a test plan</h2>
+        <div class="cards">
+          <article>
+            <h3>Trace the change</h3>
+            <p>
+              Match commits to CI history and identify affected Python modules.
+            </p>
+          </article>
+          <article>
+            <h3>Prioritize tests</h3>
+            <p>
+              Reserve mandatory tests and rank the rest by estimated runtime,
+              impact, and incremental coverage.
+            </p>
+          </article>
+          <article>
+            <h3>Review the evidence</h3>
+            <p>
+              Inspect the model version, verified build history, and factors
+              contributing to the experimental risk estimate.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section id="screenshots">
+        <h2>Inside the workspace</h2>
+        <div class="gallery">
+          <figure class="wide">
+            <a href="screenshots/workspace.png">
+              <img
+                src="screenshots/workspace.png"
+                width="1440"
+                height="1000"
+                alt="Developer dashboard showing a newly created workspace before repository import"
+              />
+            </a>
+            <figcaption>Developer dashboard for a fresh workspace</figcaption>
+          </figure>
+          <figure>
+            <a href="screenshots/commit-history.png">
+              <img
+                src="screenshots/commit-history.png"
+                width="1440"
+                height="1000"
+                loading="lazy"
+                alt="Commit history listing four commits from a live public GitHub import"
+              />
+            </a>
+            <figcaption>Live public GitHub commit import</figcaption>
+          </figure>
+          <figure>
+            <a href="screenshots/model-performance.png">
+              <img
+                src="screenshots/model-performance.png"
+                width="1440"
+                height="1000"
+                loading="lazy"
+                alt="Model performance view showing validation metrics and calibration"
+              />
+            </a>
+            <figcaption>Model validation and calibration</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section id="evaluation">
+        <h2>What the evaluation found</h2>
+        <dl class="cards result">
+          <div>
+            <dt>Held-out CI failures detected</dt>
+            <dd>
+              <strong>0 of 10</strong>
+              <p>
+                The bundled model missed every failure at its frozen threshold
+                on an unseen repository.
+              </p>
+            </dd>
+          </div>
+          <div>
+            <dt>Unseen-repository average precision</dt>
+            <dd>
+              <strong>0.1188</strong>
+              <p>
+                The historical failure-rate baseline reached 0.1882 on the same
+                cohort.
+              </p>
+            </dd>
+          </div>
+          <div>
+            <dt>Controlled test failures detected</dt>
+            <dd>
+              <strong>2 of 5</strong>
+              <p>
+                The budget optimizer caught two failures. Dependency-only
+                ranking caught three.
+              </p>
+            </dd>
+          </div>
+        </dl>
+        <p class="scope">
+          Use CI forecasts and test recommendations as advisory evidence during
+          human review.
+        </p>
+      </section>
+    </main>
+    <footer class="shell bar">
+      <span>CodePulse AI</span><a href="#top">Back to top</a>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "model": "huggingface/CodeBERTa-small-v1",
+  "revision": "e93b5898cff07f03f1c1c09cde284d1b85962363",
+  "sha256": {
+    "config.json": "85d4c669251607feec392da2007a6e9f408f297bcb52607f5c077aecfab38095",
+    "merges.txt": "c38395afd58eec16ac3da8df55163a3c6120ac44bff0ec048971c31a51a7c0e8",
+    "pytorch_model.bin": "3835de5b46b0780d340f5ab2cb63c011d8dc94ccee35667c472bba78dcf8d923",
+    "tokenizer_config.json": "b6774e823ad6c1416cee559c05dc01dfa087988344cd3faa4b1584fc8df9d631",
+    "vocab.json": "28ef12f50336284b04c79d22036097228c8988574bde408f5bcf4bfbefbcda0b"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "features": {
+    "added_lines": "count",
+    "changed_files": "count",
+    "critical_files_changed": "count",
+    "dependency_additions": "count",
+    "dependency_removals": "count",
+    "hours_since_previous_commit": "number",
+    "prior_build_failure_rate_30d": "rate",
+    "prior_builds_30d": "count",
+    "prior_line_coverage": "rate",
+    "prior_test_executions_30d": "count",
+    "prior_test_failure_rate_30d": "rate",
+    "prior_verified_defect_rate_90d": "rate",
+    "prior_verified_defects_90d": "count",
+    "prior_verified_labels_90d": "count",
+    "python_complexity_delta": "signed_count",
+    "removed_lines": "count",
+    "repo_age_days": "number"
+  },
+  "level": "commit",
+  "version": "codepulse-features/1.0"
+}

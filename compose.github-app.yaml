@@ -1,0 +1,15 @@
+# Optional overlay for an authorized GitHub App.
+services:
+  api:
+    environment:
+      GITHUB_APP_PRIVATE_KEY_FILE: /run/secrets/github_app_key
+    secrets:
+      - github_app_key
+  worker:
+    environment:
+      GITHUB_APP_PRIVATE_KEY_FILE: /run/secrets/github_app_key
+    secrets:
+      - github_app_key
+secrets:
+  github_app_key:
+    file: ${CODEPULSE_GITHUB_KEY_FILE:?Set CODEPULSE_GITHUB_KEY_FILE to the host PEM path}
